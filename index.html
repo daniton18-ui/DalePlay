@@ -2,426 +2,149 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DALEPLAY TRABAJO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>DalePlay</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src='//libtl.com/sdk.js' data-zone='12010449' data-sdk='show_12010449'></script>
-<script src='//libtl.com/sdk.js' data-zone='12010451' data-sdk='show_12010451'></script>
 <style>
-*{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{margin:0;background:#f2f4f8;color:#111}
-.topbar{background:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:10}
-.logo{font-weight:900;font-size:22px}
-.logo span{color:#f5b301}
-.logo small{display:block;font-size:10px;letter-spacing:2px;color:#888;font-weight:700}
-.pill{font-size:12px;background:#e8f5e9;color:#1a9a3a;padding:6px 10px;border-radius:20px;font-weight:700}
-.container{padding:16px;max-width:480px;margin:0 auto;padding-bottom:90px}
-.card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 2px 12px rgba(0,0,0,0.06);margin-bottom:14px}
-.card-dark{background:#0f172a;color:#fff;border-radius:20px;padding:20px;box-shadow:0 8px 20px rgba(15,23,42,0.25)}
-.big{font-size:38px;font-weight:900;line-height:1;margin:6px 0}
-.gold{color:#f5b301}
-input{width:100%;padding:14px;border:1.5px solid #e5e7eb;border-radius:12px;font-size:15px;background:#f9fafb;margin:8px 0;outline:none}
-.btn{width:100%;padding:15px;border:none;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer}
-.btn-gold{background:#f5b301;color:#111}
-.btn-dark{background:#0f172a;color:#fff}
-.btn-green{background:#00c853;color:#fff}
-.btn-outline{background:#fff;border:1.5px solid #e5e7eb;color:#111}
-.btn:disabled{opacity:.6}
-.row{display:flex;gap:10px}.row .btn{flex:1}
-.oculto{display:none}
-.flex{display:flex;justify-content:space-between;align-items:center}
-.badge{background:#fef3c7;color:#92400e;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:800}
-.barra{height:8px;background:#e5e7eb;border-radius:20px;overflow:hidden;margin:8px 0}
-.barra div{height:100%;background:#f5b301;width:0%}
-.hist{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #f1f1f1}
-.icono{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px}
-.verdeBg{background:#e8f5e9}.doradoBg{background:#fef3c7}
-.bottomNav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e5e7eb;display:flex;max-width:480px;margin:0 auto}
-.bottomNav button{flex:1;padding:12px 0;border:none;background:#fff;font-size:12px;color:#888;cursor:pointer}
-.bottomNav button.act{color:#0f172a;font-weight:800}
-.opcion{width:100%;text-align:left;padding:14px;border:1.5px solid #e5e7eb;border-radius:12px;background:#fff;margin:8px 0;font-size:15px;cursor:pointer}
-.opcion.sel{border-color:#f5b301;background:#fffbeb}
-.progress{height:10px;background:#e5e7eb;border-radius:20px;overflow:hidden}
-.progress div{height:100%;background:#f5b301}
-.adBox{background:#0f172a;color:#fff;border-radius:16px;padding:20px;text-align:center}
-.timerBox{background:#fef3c7;border:1px solid #fde68a;padding:10px;border-radius:12px;font-size:13px;text-align:center;margin-top:10px}
-.refBox{background:#fffbeb;border:1.5px dashed #f5b301;padding:14px;border-radius:14px;text-align:center;margin-top:12px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;color:#fff;font-family:Arial;overflow:hidden}
+#top{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;padding:12px;background:linear-gradient(#000,transparent)}
+#feed{height:100vh;overflow-y:scroll;scroll-snap-type:y mandatory}
+.video-box{height:100vh;scroll-snap-align:start;position:relative;background:#111;display:flex;align-items:center;justify-content:center}
+.video-box video{width:100%;height:100%;object-fit:cover}
+.info{position:absolute;bottom:25px;left:15px;z-index:10}
+.info h3{font-size:18px}
+.info p{font-size:13px;opacity:.8}
+.btn-ad{position:absolute;bottom:25px;right:15px;background:#FF00D9;border:none;color:#fff;padding:14px 18px;border-radius:30px;font-weight:bold}
+#adOverlay{position:fixed;inset:0;background:#000;z-index:200;display:none;flex-direction:column}
+#adFrame{flex:1;width:100%;border:none}
+#adTop{display:flex;justify-content:space-between;padding:10px}
+#txtTiempo{background:#333;padding:8px 14px;border-radius:20px}
+#barras{display:flex;gap:4px;padding:8px}
+.barra{flex:1;height:6px;background:#333;border-radius:3px;overflow:hidden}
+.barra div{height:100%;width:0%;background:#FF00D9}
 </style>
 </head>
 <body>
-<div class="topbar">
-  <div class="logo">DALEPLAY <span>TRABAJO</span><small>GANA POR VER ANUNCIOS</small></div>
-  <div class="pill">● En línea</div>
+
+<div id="top">
+  <b id="nombre">DalePlay 🎬</b>
+  <b id="monedas">0 peso col</b>
 </div>
 
-<div class="container">
+<div id="feed"></div>
 
-<div id="pantallaAuth">
-  <div class="card" style="text-align:center;padding:24px">
-    <div style="font-size:44px">🎮</div>
-    <h1 style="margin:8px 0 4px">Bienvenido a DALEPLAY</h1>
-    <p style="font-size:13px;color:#888">Gana monedas viendo anuncios y retíralas por Nequi.</p>
-  </div>
-  <div class="card">
-    <h3 style="margin:0">Tu cuenta de Telegram</h3>
-    <p style="font-size:13px;color:#888">Ya te detectamos automáticamente. Solo dale a entrar.</p>
-    <label style="font-size:13px;font-weight:700">Usuario de Telegram</label>
-    <input id="authUsuario" placeholder="@tu_usuario" readonly style="background:#eef2f7">
-    <label style="font-size:13px;font-weight:700">Código de referido (opcional)</label>
-    <input id="authReferido" placeholder="@ de quien te invitó">
-    <br>
-    <button class="btn btn-gold" onclick="entrarConAnuncio()">ENTRAR A TRABAJAR →</button>
-  </div>
-</div>
-
-<div id="pantallaAnuncioEntrada" class="oculto">
-  <div class="card">
-    <div class="adBox">
-      <div style="font-size:40px">📺</div>
-      <h2 style="margin:8px 0">ANUNCIO PARA ENTRAR</h2>
-      <p id="textoAnuncioEntrada" style="color:#a8b0c0">Dale al botón para ver el anuncio real y entrar.</p>
-      <div class="progress"><div id="progAnuncioEntrada" style="width:0%"></div></div>
-    </div>
-    <br>
-    <button class="btn btn-gold" id="btnVerAnuncioEntrada" onclick="verAnuncioRealEntrada()">📺 VER ANUNCIO PARA ENTRAR</button>
-    <button class="btn btn-green oculto" id="btnEntrarDespuesAnuncio" onclick="terminarAnuncioEntrada()">ENTRAR AHORA →</button>
-    <button class="btn btn-outline" style="margin-top:8px" onclick="forzarEntrar()">Si no carga el anuncio, dale aquí para entrar →</button>
-  </div>
-</div>
-
-<div id="pantallaHome" class="oculto">
-  <div class="flex"><div><b style="font-size:18px">Hola, <span id="holaUser">Usuario</span> 👋</b><br><span style="font-size:12px;color:#666">✅ Verificado • Barranquilla</span></div><span class="badge">NIVEL 1 ⭐</span></div>
-  <br>
-  <div class="card-dark">
-    <div class="flex"><span style="color:#a8b0c0;font-size:13px">Saldo disponible</span><span style="background:#ffffff22;padding:4px 8px;border-radius:20px;font-size:12px">🪙 Monedas</span></div>
-    <div class="big"><span id="saldoMonedas">0</span> <span class="gold" style="font-size:20px">monedas</span></div>
-    <div style="font-size:14px;color:#cbd5e1">= <b style="color:#fff" id="saldoPesos">$0 COP</b></div>
-    <div class="barra"><div id="barraProgreso"></div></div>
-    <div class="flex" style="font-size:12px;color:#a8b0c0"><span id="textoProgreso">0 / 20.000 para retirar</span><span id="porcProgreso">0%</span></div>
-    <br>
-    <div class="row">
-      <button class="btn btn-gold" onclick="verAnuncio()">▶ VER ANUNCIO +50</button>
-      <button class="btn" style="background:#fff;color:#111" onclick="irRetiro()">💸 RETIRAR</button>
-    </div>
-    <div class="timerBox" id="infoLimite">Llevas <b id="contadorHoy">0 / 30</b> anuncios hoy</div>
-  </div>
-  <div class="card">
-    <div class="flex"><b>👥 Invita y gana +25</b><span class="badge" id="badgeReferidos">0 referidos</span></div>
-    <div class="refBox">
-      <div style="font-size:12px;color:#888">Tu código de referido es tu @:</div>
-      <b id="miCodigoRef" style="font-size:18px">@tu_usuario</b>
-      <br><br>
-      <button class="btn btn-dark" onclick="copiarReferido()">📋 COPIAR MI LINK DE REFERIDO</button>
-    </div>
-  </div>
-  <div class="card"><button class="btn btn-dark" onclick="irTrivia()">🎯 JUGAR TRIVIA +50 POR ACIERTO</button></div>
-  <div class="card">
-    <div class="flex"><b>Historial reciente</b><span style="color:#f5b301;font-size:13px;font-weight:700">En vivo</span></div>
-    <div id="listaHistorial"></div>
-  </div>
-</div>
-
-<div id="pantallaTrivia" class="oculto">
-  <div class="card">
-    <div class="flex"><b>🎯 Trivia DALEPLAY</b><span class="badge">Gana 50 por acierto</span></div>
-    <br>
-    <div class="flex" style="font-size:13px"><span>Pregunta <b id="numPreg">1 / 5</b></span><span>❤️ <span id="vidas">3</span> • 🪙 <span id="monedasTrivia">0</span></span></div>
-    <div class="progress" style="margin-top:8px"><div id="progTrivia" style="width:20%"></div></div>
-    <h2 id="preguntaTxt" style="font-size:19px">¿Qué equipo es de Barranquilla?</h2>
-    <div id="opcionesBox"></div>
-    <button class="btn btn-gold" onclick="confirmar()">CONFIRMAR RESPUESTA</button>
-    <button class="btn btn-outline" style="margin-top:8px" onclick="irHome()">Volver al inicio</button>
-  </div>
-</div>
-
-<div id="pantallaRetiro" class="oculto">
-  <div class="card">
-    <h2 style="margin:0">💸 Retirar por Nequi</h2>
-    <p style="color:#666;font-size:14px">Te pagamos viernes 7pm por Nequi.</p>
-    <div class="card-dark" style="text-align:center"><div style="color:#a8b0c0">Vas a retirar</div><div class="big"><span id="retiroMonto">0</span> <span class="gold" style="font-size:18px">monedas</span></div><div>= $<span id="retiroPesos">0</span> COP</div></div>
-    <br>
-    <label style="font-size:13px;font-weight:700">Número Nequi (10 dígitos)</label>
-    <input id="inputNequi" placeholder="Ej: 3001234567" type="tel">
-    <div id="alertaRetiro" style="background:#fffbeb;border:1px solid #fde68a;padding:12px;border-radius:12px;font-size:13px"></div>
-    <br>
-    <button class="btn btn-green" onclick="solicitarRetiro()">SOLICITAR RETIRO →</button>
-    <button class="btn btn-outline" style="margin-top:8px" onclick="irHome()">Cancelar</button>
-  </div>
-</div>
-
-<div id="pantallaAnuncio" class="oculto">
-  <div class="card">
-    <div class="adBox"><div style="font-size:40px">📺</div><h2 style="margin:8px 0">ANUNCIO +50</h2><p id="textoAnuncio" style="color:#a8b0c0">Dale al botón para ver el anuncio real y ganar +50.</p><div class="progress"><div id="progAnuncio" style="width:0%"></div></div><p style="font-size:12px;color:#f5b301" id="contadorAnunciosHoy">Anuncio 0 / 30 hoy</p></div>
-    <br>
-    <button class="btn btn-gold" id="btnVerAnuncioReal" onclick="verAnuncioRealGanar()">📺 VER ANUNCIO REAL +50</button>
-    <button class="btn btn-green oculto" id="btnCerrarAnuncio" onclick="cerrarAnuncio()">RECLAMAR +50 MONEDAS</button>
-    <button class="btn btn-outline" style="margin-top:8px" onclick="forzarReclamar()">Si no carga el anuncio, dale aquí para reclamar →</button>
-    <div class="timerBox">Después de este, espera 2 minutos para el siguiente.</div>
-  </div>
-</div>
-
-</div>
-
-<div class="bottomNav" id="navBottom" style="display:none">
-  <button class="act" onclick="irHome()">🏠<br>Inicio</button>
-  <button onclick="irTrivia()">🏆<br>Retos</button>
-  <button onclick="irRetiro()">💸<br>Retiro</button>
-  <button onclick="verPerfil()">👤<br>Perfil</button>
+<div id="adOverlay">
+  <div id="adTop"><span>Anuncio</span><span id="txtTiempo">30s</span></div>
+  <div id="barras"></div>
+  <iframe id="adFrame"></iframe>
 </div>
 
 <script>
-let tg = window.Telegram?.WebApp;
-if(tg){ tg.ready(); tg.expand(); tg.setHeaderColor('#ffffff'); tg.setBackgroundColor('#f2f4f8'); }
-const MONEDAS_POR_ANUNCIO = 50;
-const MONEDAS_POR_TRIVIA = 50;
-const MONEDAS_POR_REFERIDO = 25;
-const MAX_ANUNCIOS_DIA = 30;
-const ESPERA_MS = 120000;
-const MINIMO_RETIRO = 20000;
-let usuarioActual=null, monedas=0, historial=[];
-let ultimoAnuncio = parseInt(localStorage.getItem('ultimo_anuncio')||"0");
-let usuarioPendiente=null, referidoPendiente=null;
-let inAppYaActivado = false;
-let yaLiberoEntrada = false;
-let yaLiberoGanar = false;
-let preguntas=[
-  {q:"¿Qué equipo de fútbol es de Barranquilla?", ops:["Junior de Barranquilla","América de Cali","Millonarios","Atlético Nacional"], r:0},
-  {q:"¿Cuánto dura un partido de fútbol?", ops:["60 min","80 min","90 min","120 min"], r:2},
-  {q:"¿Para qué sirve el corrector?", ops:["Para tapar ojeras","Para peinar","Para pintar uñas","Para quitar maquillaje"], r:0},
-  {q:"¿Qué se pone al final para que el maquillaje dure?", ops:["Jabón","Fijador","Perfume","Crema de manos"], r:1},
-  {q:"¿Quién ganó el Mundial 2022?", ops:["Francia","Brasil","Argentina","Croacia"], r:2},
-];
-let idx=0, vidas=3, sel=-1;
-function getTelegramUser(){
-  if(tg && tg.initDataUnsafe && tg.initDataUnsafe.user){
-    let u = tg.initDataUnsafe.user;
-    return "@" + (u.username || ("user"+u.id));
-  }
-  return null;
-}
-// 1. IN-APP INTERSTITIAL - SALE SOLO
-function activarInApp(){
-  if(inAppYaActivado) return;
-  inAppYaActivado = true;
-  try{
-    if(typeof show_12010449 === 'function'){
-      show_12010449({ type: 'inApp', inAppSettings: { frequency: 2, capping: 0.1, interval: 30, timeout: 5, everyPage: false } });
-    }
-  }catch(e){ console.log("InApp no disponible", e); }
-}
-window.onload=()=>{
-  let tgUser = getTelegramUser();
-  let params = new URLSearchParams(window.location.search);
-  let refUrl = params.get('ref') || params.get('start');
-  if(refUrl){
-    let inputRef = document.getElementById('authReferido');
-    if(inputRef && !inputRef.value) inputRef.value = refUrl.startsWith('@') ? refUrl : '@'+refUrl;
-  }
-  if(tgUser){ document.getElementById('authUsuario').value = tgUser; }
-  else { document.getElementById('authUsuario').readOnly = false; }
-  setTimeout(activarInApp, 1000);
-};
-function getLimiteHoy(){
-  let hoy = new Date().toDateString();
-  let g = JSON.parse(localStorage.getItem('limite_monetag') || '{"fecha":"","count":0}');
-  if(g.fecha !== hoy){ g = {fecha: hoy, count: 0}; localStorage.setItem('limite_monetag', JSON.stringify(g)); }
-  return g;
-}
-function guardar(){
-  if(!usuarioActual) return;
-  let u=JSON.parse(localStorage.getItem('daleplay_tg_final')||"{}");
-  u[usuarioActual]={usuario:usuarioActual, monedas, historial, nequi:document.getElementById('inputNequi').value|| (u[usuarioActual]?.nequi||""), referidos: u[usuarioActual]?.referidos||0, referidoPor: u[usuarioActual]?.referidoPor||null};
-  localStorage.setItem('daleplay_tg_final', JSON.stringify(u));
-}
-function actualizarUI(){
-  document.getElementById('saldoMonedas').innerText=monedas.toLocaleString();
-  document.getElementById('saldoPesos').innerText="$"+monedas.toLocaleString()+" COP";
-  document.getElementById('monedasTrivia').innerText=monedas;
-  document.getElementById('retiroMonto').innerText=monedas.toLocaleString();
-  document.getElementById('retiroPesos').innerText=monedas.toLocaleString();
-  document.getElementById('miCodigoRef').innerText = usuarioActual || "@tu_usuario";
-  let u=JSON.parse(localStorage.getItem('daleplay_tg_final')||"{}");
-  let misRef = u[usuarioActual]?.referidos || 0;
-  document.getElementById('badgeReferidos').innerText = misRef + " referidos";
-  let porc=Math.min(100, Math.round(monedas/MINIMO_RETIRO*100));
-  document.getElementById('barraProgreso').style.width=porc+"%";
-  document.getElementById('textoProgreso').innerText=monedas.toLocaleString()+" / "+MINIMO_RETIRO.toLocaleString()+" para retirar";
-  document.getElementById('porcProgreso').innerText=porc+"%";
-  let g = getLimiteHoy();
-  document.getElementById('contadorHoy').innerText = g.count+" / "+MAX_ANUNCIOS_DIA;
-  let h=document.getElementById('listaHistorial');
-  if(historial.length===0){ h.innerHTML="<p style='color:#888;font-size:13px'>Aún no tienes movimientos. Ve tu primer anuncio.</p>"; }
-  else{ h.innerHTML=historial.slice(-5).reverse().map(x=>`<div class="hist"><div style="display:flex;gap:10px;align-items:center"><div class="icono ${x.tipo==='ganancia'?'verdeBg':'doradoBg'}">${x.tipo==='ganancia'?'🎁':'💸'}</div><div><b>${x.titulo}</b><br><span style="font-size:12px;color:#888">${x.fecha}</span></div></div><b>${x.monto}</b></div>`).join(''); }
-  let al=document.getElementById('alertaRetiro');
-  if(monedas<MINIMO_RETIRO) al.innerHTML="⚠️ Te faltan <b>"+(MINIMO_RETIRO-monedas).toLocaleString()+" monedas</b> para retirar. Sigue viendo anuncios.";
-  else al.innerHTML="✅ ¡Ya puedes retirar! Tienes <b>$"+monedas.toLocaleString()+" COP</b>. Te llega el viernes 7pm.";
-}
-function copiarReferido(){
-  let link = "https://t.me/daleplay1bot/app?start=" + (usuarioActual||"").replace('@','');
-  let texto = "🎮 Gana plata viendo anuncios en DALEPLAY 💸\nEntra aquí y pon mi código " + usuarioActual + " para que los dos ganemos:\n" + link;
-  if(navigator.clipboard){ navigator.clipboard.writeText(texto).then(()=>{ alert("✅ Link copiado."); }); }
-  else { alert(texto); }
-  if(tg) tg.showAlert("Link de referido copiado: " + link);
-}
-function liberarEntrada(mensaje){
-  if(yaLiberoEntrada) return;
-  yaLiberoEntrada = true;
-  document.getElementById('textoAnuncioEntrada').innerText = mensaje || "✅ ¡Viste el anuncio! Ya puedes entrar.";
-  document.getElementById('progAnuncioEntrada').style.width = "100%";
-  document.getElementById('btnVerAnuncioEntrada').classList.add('oculto');
-  document.getElementById('btnEntrarDespuesAnuncio').classList.remove('oculto');
-}
-function forzarEntrar(){ liberarEntrada("✅ Entrada liberada. Dale a ENTRAR."); }
-function liberarGanar(mensaje){
-  if(yaLiberoGanar) return;
-  yaLiberoGanar = true;
-  document.getElementById('textoAnuncio').innerText = mensaje || "✅ ¡Viste el anuncio! Reclama tus +50.";
-  document.getElementById('progAnuncio').style.width="100%";
-  document.getElementById('btnVerAnuncioReal').classList.add('oculto');
-  document.getElementById('btnCerrarAnuncio').classList.remove('oculto');
-}
-function forzarReclamar(){ liberarGanar("✅ Reclamo liberado. Dale a RECLAMAR."); }
+// === CONECTAR CON TELEGRAM ===
+const tg = window.Telegram.WebApp;
+tg.ready();
+tg.expand();
+tg.setHeaderColor("black");
 
-function entrarConAnuncio(){
-  let user=document.getElementById('authUsuario').value.trim().toLowerCase();
-  let referido=document.getElementById('authReferido').value.trim().toLowerCase();
-  if(!user){ alert("No detectamos tu @ de Telegram. Abre la app desde el Bot."); return; }
-  if(!user.startsWith('@')) user = '@'+user;
-  if(referido && !referido.startsWith('@')) referido = '@'+referido;
-  if(referido === user){ alert("No puedes referirte a ti mismo 😅"); return; }
-  usuarioPendiente=user; referidoPendiente=referido||null;
-  yaLiberoEntrada = false;
-  document.getElementById('pantallaAuth').classList.add('oculto');
-  document.getElementById('pantallaAnuncioEntrada').classList.remove('oculto');
-  document.getElementById('btnVerAnuncioEntrada').classList.remove('oculto');
-  document.getElementById('btnVerAnuncioEntrada').innerText="📺 VER ANUNCIO PARA ENTRAR";
-  document.getElementById('btnEntrarDespuesAnuncio').classList.add('oculto');
-  document.getElementById('textoAnuncioEntrada').innerText="Dale al botón para ver el anuncio real y entrar.";
-  document.getElementById('progAnuncioEntrada').style.width="0%";
+const user = tg.initDataUnsafe?.user;
+if(user){
+  document.getElementById("nombre").innerText = "Hola, " + user.first_name + " 👋";
 }
-// 2. REWARDED INTERSTITIAL - PARA ENTRAR
-function verAnuncioRealEntrada(){
-  document.getElementById('textoAnuncioEntrada').innerText = "Cargando anuncio real para entrar... Espera que abra.";
-  document.getElementById('btnVerAnuncioEntrada').innerText = "⏳ CARGANDO ANUNCIO...";
-  setTimeout(()=>{ if(!yaLiberoEntrada){ liberarEntrada("No había anuncio disponible ahora. Puedes entrar igual."); } }, 7000);
-  if(typeof show_12010451 !== 'function'){ liberarEntrada("Monetag no cargó. Puedes entrar igual."); return; }
-  try{
-    show_12010451().then(() => { liberarEntrada("✅ ¡Viste el anuncio! Ya puedes entrar."); }).catch(() => { liberarEntrada("No había anuncio disponible. Puedes entrar igual."); });
-  }catch(e){ liberarEntrada("Error cargando anuncio. Puedes entrar igual."); }
-}
-function terminarAnuncioEntrada(){
-  let user=usuarioPendiente; let referido=referidoPendiente;
-  let u=JSON.parse(localStorage.getItem('daleplay_tg_final')||"{}");
-  let esNuevo = !u[user];
-  if(esNuevo){
-    u[user]={usuario:user, monedas:50, historial:[{titulo:"Bono por entrar", monto:"+50 monedas", fecha:"Ahora mismo", tipo:"ganancia"}], nequi:"", referidos:0, referidoPor: referido||null};
-    if(referido && u[referido]){
-      u[referido].monedas = (u[referido].monedas||0) + MONEDAS_POR_REFERIDO;
-      u[referido].referidos = (u[referido].referidos||0) + 1;
-      u[referido].historial = u[referido].historial||[];
-      u[referido].historial.push({titulo:"Referido registrado: "+user, monto:"+"+MONEDAS_POR_REFERIDO+" monedas", fecha:"Ahora mismo", tipo:"ganancia"});
-      if(tg) tg.sendData(JSON.stringify({accion:"referido", referidor:referido, nuevo:user}));
-    } else if(referido){
-      let pendientes = JSON.parse(localStorage.getItem('referidos_pendientes')||"[]");
-      pendientes.push({referidor:referido, nuevo:user, fecha:new Date().toISOString()});
-      localStorage.setItem('referidos_pendientes', JSON.stringify(pendientes));
-      if(tg) tg.sendData(JSON.stringify({accion:"referido", referidor:referido, nuevo:user}));
-    }
-  }
-  u[user].monedas=(u[user].monedas||0)+5;
-  u[user].historial.push({titulo:"Anuncio al entrar", monto:"+5 monedas", fecha:"Hoy", tipo:"ganancia"});
-  localStorage.setItem('daleplay_tg_final', JSON.stringify(u));
-  usuarioActual=user; monedas=u[user].monedas; historial=u[user].historial;
-  document.getElementById('holaUser').innerText=user;
-  document.getElementById('pantallaAnuncioEntrada').classList.add('oculto');
-  document.getElementById('pantallaHome').classList.remove('oculto');
-  document.getElementById('navBottom').style.display="flex";
-  if(u[user].nequi) document.getElementById('inputNequi').value=u[user].nequi;
-  actualizarUI(); guardar();
-  if(tg) tg.showAlert("✅ Bienvenido! +5 monedas por el anuncio de entrada.");
-}
-function irHome(){ document.querySelectorAll('#pantallaHome, #pantallaTrivia, #pantallaRetiro, #pantallaAnuncio').forEach(e=>e.classList.add('oculto')); document.getElementById('pantallaHome').classList.remove('oculto'); actualizarUI(); }
-function irTrivia(){ document.querySelectorAll('#pantallaHome, #pantallaTrivia, #pantallaRetiro, #pantallaAnuncio').forEach(e=>e.classList.add('oculto')); document.getElementById('pantallaTrivia').classList.remove('oculto'); idx=0; vidas=3; mostrarPregunta(); }
-function irRetiro(){ document.querySelectorAll('#pantallaHome, #pantallaTrivia, #pantallaRetiro, #pantallaAnuncio').forEach(e=>e.classList.add('oculto')); document.getElementById('pantallaRetiro').classList.remove('oculto'); actualizarUI(); }
-function puedeVerAnuncio(){
-  let g=getLimiteHoy();
-  if(g.count>=MAX_ANUNCIOS_DIA){ alert("⛔ Ya completaste tus tareas de hoy. Vuelve mañana."); return false; }
-  let ahora=Date.now();
-  if(ultimoAnuncio && (ahora-ultimoAnuncio<ESPERA_MS)){
-    let faltaSeg=Math.ceil((ESPERA_MS-(ahora-ultimoAnuncio))/1000);
-    let faltaMin=Math.floor(faltaSeg/60); let faltaSeg2=faltaSeg%60;
-    alert("⏳ Espera "+faltaMin+":"+(faltaSeg2<10?"0"+faltaSeg2:faltaSeg2)+" para el siguiente anuncio.");
-    return false;
-  }
-  return true;
-}
-function verAnuncio(){
-  if(!puedeVerAnuncio()) return;
-  let g=getLimiteHoy();
-  yaLiberoGanar = false;
-  document.querySelectorAll('#pantallaHome, #pantallaTrivia, #pantallaRetiro, #pantallaAnuncio').forEach(e=>e.classList.add('oculto'));
-  document.getElementById('pantallaAnuncio').classList.remove('oculto');
-  document.getElementById('contadorAnunciosHoy').innerText="Anuncio "+(g.count+1)+" / 30 hoy";
-  document.getElementById('btnVerAnuncioReal').classList.remove('oculto');
-  document.getElementById('btnVerAnuncioReal').innerText="📺 VER ANUNCIO REAL +50";
-  document.getElementById('btnCerrarAnuncio').classList.add('oculto');
-  document.getElementById('textoAnuncio').innerText="Dale a VER ANUNCIO REAL para ganar +50.";
-  document.getElementById('progAnuncio').style.width="0%";
-}
-// 3. REWARDED POPUP - PARA GANAR +50
-function verAnuncioRealGanar(){
-  document.getElementById('textoAnuncio').innerText="Cargando anuncio real... Espera que abra.";
-  document.getElementById('btnVerAnuncioReal').innerText="⏳ CARGANDO ANUNCIO...";
-  setTimeout(()=>{ if(!yaLiberoGanar){ liberarGanar("No había anuncio disponible ahora. Puedes reclamar igual."); } }, 7000);
-  if(typeof show_12010449 !== 'function'){ liberarGanar("Monetag no cargó. Puedes reclamar igual."); return; }
-  try{
-    show_12010449('pop').then(() => { liberarGanar("✅ ¡Viste el anuncio! Reclama tus +50."); }).catch(e => { liberarGanar("No había anuncio disponible. Puedes reclamar igual."); });
-  }catch(e){ liberarGanar("Error cargando anuncio. Puedes reclamar igual."); }
-}
-function cerrarAnuncio(){
-  let hoy=new Date().toDateString();
-  let g=getLimiteHoy(); g.count+=1; g.fecha=hoy;
-  localStorage.setItem('limite_monetag', JSON.stringify(g));
-  ultimoAnuncio=Date.now(); localStorage.setItem('ultimo_anuncio', ultimoAnuncio);
-  monedas+=MONEDAS_POR_ANUNCIO;
-  historial.push({titulo:"Recompensa por anuncio ("+g.count+"/30 hoy)", monto:"+"+MONEDAS_POR_ANUNCIO+" monedas", fecha:"Hoy", tipo:"ganancia"});
-  guardar(); actualizarUI();
-  let msg="✅ +"+MONEDAS_POR_ANUNCIO+" monedas. Llevas "+g.count+"/30 anuncios hoy. El siguiente en 2 minutos.";
-  if(tg) tg.showAlert(msg); else alert(msg);
-  irHome();
-}
-function mostrarPregunta(){
-  if(idx>=preguntas.length || vidas<=0){ alert("Fin de trivia. Tienes "+monedas+" monedas."); irHome(); return; }
-  let p=preguntas[idx];
-  document.getElementById('numPreg').innerText=(idx+1)+" / "+preguntas.length;
-  document.getElementById('vidas').innerText=vidas;
-  document.getElementById('progTrivia').style.width=((idx)/preguntas.length*100)+"%";
-  document.getElementById('preguntaTxt').innerText=p.q;
-  sel=-1;
-  let box=document.getElementById('opcionesBox'); box.innerHTML="";
-  p.ops.forEach((op,i)=>{
-    let b=document.createElement('button'); b.className="opcion"; b.innerText=op;
-    b.onclick=()=>{ document.querySelectorAll('.opcion').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); sel=i; };
-    box.appendChild(b);
+
+// === TUS VIDEOS - TU LOS SUBES, LA GENTE LOS VE ===
+const videos = [
+  { titulo: "RatonOcela - Video 1", url: "https://cdn.coverr.co/videos/coverr-a-cat-lying-on-a-couch-1584/1080p.mp4" },
+  { titulo: "RatonOcela - Video 2", url: "https://cdn.coverr.co/videos/coverr-a-dog-playing-with-a-ball-1565/1080p.mp4" },
+  { titulo: "RatonOcela - Video 3", url: "https://cdn.coverr.co/videos/coverr-girl-dancing-in-the-street-1564/1080p.mp4" }
+];
+
+// === TUS ANUNCIOS MONETAG ===
+const ads = [
+  "https://uplcm.com/4/11966150",
+  "https://auctionr.org/4/78daf4a997a4fba4301f10f56752d9b3",
+  "https://affectionatestorage.com/kFCaTy"
+];
+
+let monedas = parseInt(localStorage.getItem("daleplay_monedas") || "0");
+let indiceAd = 0;
+let timer = null;
+document.getElementById("monedas").innerText = monedas + " peso col";
+
+const feed = document.getElementById("feed");
+videos.forEach((v,i)=>{
+  const div = document.createElement("div");
+  div.className = "video-box";
+  div.innerHTML = `
+    <video src="${v.url}" loop muted playsinline></video>
+    <div class="info"><h3>${v.titulo}</h3><p>@RatonOcela • DalePlay</p></div>
+    <button class="btn-ad" onclick="mostrarAnuncio()">VER ANUNCIO</button>
+  `;
+  feed.appendChild(div);
+});
+
+const obs = new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    const vid = e.target.querySelector("video");
+    if(e.isIntersecting) vid.play().catch(()=>{});
+    else vid.pause();
   });
+},{threshold:0.7});
+document.querySelectorAll(".video-box").forEach(b=>obs.observe(b));
+
+// Cuando hace swipe al siguiente video, sale anuncio
+let ultimo = 0;
+feed.addEventListener("scroll", ()=>{
+  const pos = Math.round(feed.scrollTop / window.innerHeight);
+  if(pos !== ultimo){
+    ultimo = pos;
+    mostrarAnuncio();
+  }
+});
+
+function mostrarAnuncio(){
+  tg.HapticFeedback.impactOccurred("medium");
+  const ov = document.getElementById("adOverlay");
+  const barras = document.getElementById("barras");
+  barras.innerHTML = "";
+  ads.forEach(()=> barras.innerHTML += `<div class="barra"><div></div></div>`);
+  ov.style.display = "flex";
+  cargarAd();
 }
-function confirmar(){
-  if(sel===-1){ alert("Elige una respuesta"); return; }
-  let p=preguntas[idx];
-  if(sel===p.r){ monedas+=MONEDAS_POR_TRIVIA; historial.push({titulo:"Trivia acertada", monto:"+"+MONEDAS_POR_TRIVIA+" monedas", fecha:"Ahora mismo", tipo:"ganancia"}); alert("✅ ¡Bien! +"+MONEDAS_POR_TRIVIA+" monedas"); }
-  else{ vidas--; alert("❌ Mal. Te quedan "+vidas+" vidas"); }
-  guardar(); actualizarUI(); idx++; mostrarPregunta();
+
+function cargarAd(){
+  if(indiceAd >= ads.length){ cerrarPremio(); return; }
+  document.getElementById("adFrame").src = ads[indiceAd];
+  let restante = 30000;
+  clearInterval(timer);
+  timer = setInterval(()=>{
+    restante -= 100;
+    let p = ((30000-restante)*100/30000);
+    const barra = document.querySelectorAll(".barra div")[indiceAd];
+    if(barra) barra.style.width = p + "%";
+    document.getElementById("txtTiempo").innerText = Math.ceil(restante/1000)+"s";
+    if(restante<=0){
+      clearInterval(timer);
+      indiceAd++;
+      if(indiceAd>=ads.length) cerrarPremio();
+      else cargarAd();
+    }
+  },100);
 }
-function solicitarRetiro(){
-  if(monedas<MINIMO_RETIRO){ alert("Te faltan "+(MINIMO_RETIRO-monedas).toLocaleString()+" monedas para retirar."); return; }
-  let nequi=document.getElementById('inputNequi').value.trim();
-  if(nequi.length<10){ alert("Pon tu Nequi de 10 dígitos"); return; }
-  historial.push({titulo:"Retiro a Nequi "+nequi, monto:"-$"+monedas.toLocaleString()+" COP", fecha:"Pendiente - Viernes 7pm", tipo:"retiro"});
-  if(tg) tg.sendData(JSON.stringify({accion:"retiro", usuario:usuarioActual, nequi, monto:monedas}));
-  alert("✅ Retiro pedido.\nUsuario: "+usuarioActual+"\nNequi: "+nequi+"\nMonto: $"+monedas.toLocaleString()+" COP\nTe llega viernes 7pm.");
-  monedas=0; guardar(); actualizarUI(); irHome();
+
+function cerrarPremio(){
+  clearInterval(timer);
+  monedas++;
+  localStorage.setItem("daleplay_monedas", monedas);
+  document.getElementById("monedas").innerText = monedas + " peso col";
+  document.getElementById("adOverlay").style.display = "none";
+  document.getElementById("adFrame").src = "";
+  indiceAd = 0;
+  tg.showAlert("¡Ganaste +1 peso col!");
 }
-function verPerfil(){ alert("Perfil "+usuarioActual+"\nMonedas: "+monedas.toLocaleString()+"\nNequi: "+(document.getElementById('inputNequi').value||"No guardado")); }
+
+// Al abrir, pide anuncio
+setTimeout(mostrarAnuncio, 1000);
 </script>
 </body>
 </html>

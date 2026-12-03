@@ -3,58 +3,155 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>DalePlay</title>
+<title>DalePlay 🔥</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src='//libtl.com/sdk.js' data-zone='12010449' data-sdk='show_12010449'></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#000;color:#fff;font-family:Arial;overflow:hidden}
-#top{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;padding:12px;background:linear-gradient(#000,transparent)}
-#feed{height:100vh;overflow-y:scroll;scroll-snap-type:y mandatory}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:#070008;color:#fff;font-family:'Outfit',Arial;overflow:hidden}
+#top{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:linear-gradient(180deg,rgba(0,0,0,.9),transparent)}
+.logo{font-weight:900;font-size:22px}
+.logo span{background:linear-gradient(90deg,#FF00D9,#7C00FF,#00E5FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+#monedas{background:linear-gradient(90deg,#FF00D9,#7C00FF);padding:8px 14px;border-radius:100px;font-weight:800;font-size:14px;box-shadow:0 5px 20px rgba(255,0,217,.5)}
+#feed{height:100vh;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none}
+#feed::-webkit-scrollbar{display:none}
 .video-box{height:100vh;scroll-snap-align:start;position:relative;background:#111;display:flex;align-items:center;justify-content:center}
 .video-box video{width:100%;height:100%;object-fit:cover}
-.info{position:absolute;bottom:25px;left:15px;z-index:10}
-.info h3{font-size:18px}
+.video-box::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.85));pointer-events:none}
+.info{position:absolute;bottom:90px;left:16px;z-index:10}
+.info h3{font-size:20px;font-weight:800}
 .info p{font-size:13px;opacity:.8}
-.btn-ad{position:absolute;bottom:25px;right:15px;background:#FF00D9;border:none;color:#fff;padding:14px 18px;border-radius:30px;font-weight:bold;z-index:20}
+.btn-ad{position:absolute;bottom:90px;right:14px;z-index:20;background:linear-gradient(135deg,#FF00D9,#FF3D00);border:none;color:#fff;padding:13px 16px;border-radius:100px;font-weight:800;box-shadow:0 8px 25px rgba(255,0,217,.6);font-size:13px}
+#gana{height:100vh;scroll-snap-align:start;overflow-y:auto;padding:70px 16px 100px;background:radial-gradient(600px 300px at 50% -50px,rgba(255,0,217,.35),transparent),#070008}
+.badge{text-align:center;background:linear-gradient(90deg,#FF00D9,#7C00FF);padding:6px 14px;border-radius:100px;font-size:12px;font-weight:800;display:inline-block;margin:0 auto}
+.hero{text-align:center;margin-top:16px}
+.hero h1{font-size:32px;font-weight:900;line-height:1}
+.hero h1 span{color:#FF00D9}
+.hero p{opacity:.7;font-size:14px;margin-top:8px}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:16px;margin-top:16px}
+.card-top{display:flex;justify-content:space-between;align-items:center}
+#progreso{height:10px;background:#222;border-radius:100px;overflow:hidden;margin:12px 0 6px}
+#progreso div{height:100%;width:0%;background:linear-gradient(90deg,#FF00D9,#00E5FF);transition:width .4s}
+#txtProgreso{font-size:12px;opacity:.7;text-align:center}
+#grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}
+.num{aspect-ratio:1;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:#17101f;color:#fff;font-weight:800;font-size:15px}
+.num small{display:block;font-size:9px;opacity:.6;font-weight:400}
+.num.hecho{background:linear-gradient(135deg,#00C853,#00E676);border:none}
+.num.actual{border:2px solid #FF00D9;transform:scale(1.05)}
+#retiro{background:linear-gradient(135deg,#2A0A35,#0A0A2A);border:2px solid #FF00D9;border-radius:26px;padding:18px;margin-top:18px;text-align:center;position:relative;overflow:hidden}
+#retiro h3{font-size:18px;font-weight:900}
+#retiro p{font-size:12px;opacity:.7;margin:4px 0}
+#saldoGrande{font-size:42px;font-weight:900;margin:6px 0}
+#saldoGrande small{font-size:16px;opacity:.6;font-weight:600}
+#retiro input{width:100%;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.15);background:#0f0f0f;color:#fff;margin:7px 0;font-size:15px;text-align:center;outline:none}
+#retiro input:focus{border-color:#FF00D9}
+#btnRetirar{background:linear-gradient(90deg,#FF00D9,#7C00FF);color:#fff;border:none;width:100%;padding:15px;border-radius:14px;font-weight:900;font-size:16px;box-shadow:0 10px 25px rgba(255,0,217,.4);margin-top:6px}
+#historial{margin-top:12px;font-size:12px;opacity:.8;text-align:left;line-height:1.5}
+#viernes{background:#FFD700;color:#000;padding:8px 12px;border-radius:12px;font-weight:900;font-size:13px;margin:10px 0}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:200;background:rgba(10,5,15,.95);display:flex;justify-content:space-around;padding:12px 0 18px;border-top:1px solid rgba(255,255,255,.08)}
+.bottom-nav button{background:none;border:none;color:#888;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bottom-nav button.active{color:#FF00D9}
+.bottom-nav span{font-size:22px}
+.pulse{animation:pulse 1.5s infinite}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.05)}100%{transform:scale(1)}}
 </style>
 </head>
 <body>
 
 <div id="top">
-  <b id="nombre">DalePlay 🎬</b>
-  <b id="monedas">0 peso col</b>
+  <div class="logo">Dale<span>Play</span> 🔥</div>
+  <div id="monedas">🪙 <span id="monedasNum">0</span> peso col</div>
 </div>
 
 <div id="feed"></div>
 
+<div class="bottom-nav">
+  <button class="active" onclick="irArriba()"><span>🏠</span>Inicio</button>
+  <button onclick="irArriba()"><span>💰</span>Ganar</button>
+  <button onclick="irVideos()"><span>▶️</span>Videos</button>
+  <button onclick="irRetiro()"><span>💜</span>Nequi</button>
+</div>
+
 <script>
 const tg = window.Telegram.WebApp;
-tg.ready();
-tg.expand();
+tg.ready(); tg.expand();
 
-const user = tg.initDataUnsafe?.user;
-if(user){
-  document.getElementById("nombre").innerText = "Hola, " + user.first_name + " 👋";
+let monedas = parseInt(localStorage.getItem("daleplay_monedas") || "0");
+let hechos = JSON.parse(localStorage.getItem("daleplay_hechos") || "[]");
+let retiros = JSON.parse(localStorage.getItem("daleplay_retiros") || "[]");
+document.getElementById("monedasNum").innerText = monedas;
+
+const feed = document.getElementById("feed");
+
+const ganaDiv = document.createElement("div");
+ganaDiv.id = "gana";
+ganaDiv.innerHTML = `
+  <div style="text-align:center"><span class="badge">🔥 PAGA TODOS LOS VIERNES • COLOMBIA 🇨🇴</span></div>
+  <div class="hero">
+    <h1>Gana viendo<br><span>anuncios</span> 💰</h1>
+    <p>Cada anuncio vale <b style="color:#fff">1 peso colombiano</b><br>Completa los 20 y retira por Nequi</p>
+  </div>
+
+  <div class="card">
+    <div class="card-top"><b>🎯 Tu progreso</b><span id="txtProgreso">0 / 20</span></div>
+    <div id="progreso"><div></div></div>
+    <div id="grid"></div>
+    <p style="font-size:12px;opacity:.6;text-align:center;margin-top:10px">Toca un número • Ve el anuncio • Gana 1 peso</p>
+  </div>
+
+  <div id="retiro">
+    <h3>💸 RETIROS POR NEQUI</h3>
+    <p>Cada anuncio = 1 peso colombiano 🇨🇴</p>
+    <div id="saldoGrande">${monedas} <small>peso col</small></div>
+    <div id="viernes">📅 PAGO TODOS LOS VIERNES POR LLAVE 🔑</div>
+    <p>Retira antes del viernes y te pagamos ese viernes<br>por tu llave de Nequi</p>
+    <input id="numNequi" type="tel" placeholder="🔑 Tu llave Nequi  Ej: 3001234567" maxlength="10">
+    <input id="montoRetiro" type="number" placeholder="💰 ¿Cuánto quieres retirar?">
+    <button id="btnRetirar" onclick="pedirRetiro()">SOLICITAR RETIRO POR LLAVE 🔑</button>
+    <div id="historial"></div>
+    <p style="font-size:11px;margin-top:8px">✅ Tu llave es tu número de celular registrado en Nequi</p>
+  </div>
+  <p style="text-align:center;opacity:.5;font-size:12px;margin-top:14px">👇 Baja para ver los videos de RatonOcela 👇</p>
+`;
+feed.appendChild(ganaDiv);
+
+const grid = ganaDiv.querySelector("#grid");
+for(let i=1; i<=20; i++){
+  const btn = document.createElement("button");
+  btn.className = "num" + (hechos.includes(i) ? " hecho" : "");
+  btn.id = "ad-" + i;
+  btn.innerHTML = hechos.includes(i) ? "✓<small>LISTO</small>" : i + "<small>+1 PESO</small>";
+  btn.onclick = () => verAnuncio(i);
+  grid.appendChild(btn);
 }
+
+function actualizar(){
+  document.getElementById("monedasNum").innerText = monedas;
+  document.getElementById("saldoGrande").innerHTML = monedas + " <small>peso col</small>";
+  document.getElementById("txtProgreso").innerText = hechos.length + " / 20";
+  document.querySelector("#progreso div").style.width = (hechos.length/20*100) + "%";
+  let h = "";
+  if(retiros.length>0){
+    h = "<b>📋 Tus retiros:</b><br>";
+    retiros.slice(-3).reverse().forEach(r=>{ h += `• ${r.monto} peso → Llave ${r.nequi} • ${r.estado}<br>`; });
+  }
+  document.getElementById("historial").innerHTML = h;
+}
+actualizar();
 
 const videos = [
   { titulo: "RatonOcela - Video 1", url: "https://cdn.coverr.co/videos/coverr-a-cat-lying-on-a-couch-1584/1080p.mp4" },
   { titulo: "RatonOcela - Video 2", url: "https://cdn.coverr.co/videos/coverr-a-dog-playing-with-a-ball-1565/1080p.mp4" },
   { titulo: "RatonOcela - Video 3", url: "https://cdn.coverr.co/videos/coverr-girl-dancing-in-the-street-1564/1080p.mp4" }
 ];
-
-let monedas = parseInt(localStorage.getItem("daleplay_monedas") || "0");
-document.getElementById("monedas").innerText = monedas + " peso col";
-
-const feed = document.getElementById("feed");
 videos.forEach((v)=>{
   const div = document.createElement("div");
   div.className = "video-box";
   div.innerHTML = `
     <video src="${v.url}" loop muted playsinline></video>
-    <div class="info"><h3>${v.titulo}</h3><p>@RatonOcela • DalePlay</p></div>
-    <button class="btn-ad" onclick="mostrarAnuncio()">VER ANUNCIO +1</button>
+    <div class="info"><h3>${v.titulo}</h3><p>@RatonOcela • DalePlay 🔥</p></div>
+    <button class="btn-ad pulse" onclick="mostrarAnuncio()">▶️ VER ANUNCIO +1</button>
   `;
   feed.appendChild(div);
 });
@@ -62,27 +159,53 @@ videos.forEach((v)=>{
 const obs = new IntersectionObserver(es=>{
   es.forEach(e=>{
     const vid = e.target.querySelector("video");
+    if(!vid) return;
     if(e.isIntersecting) vid.play().catch(()=>{});
     else vid.pause();
   });
-},{threshold:0.7});
+},{threshold:0.6});
 document.querySelectorAll(".video-box").forEach(b=>obs.observe(b));
 
 function darPremio(){
   monedas++;
   localStorage.setItem("daleplay_monedas", monedas);
-  document.getElementById("monedas").innerText = monedas + " peso col";
-  tg.showAlert("¡Ganaste +1 peso col!");
+  actualizar();
 }
-
-// Solo tu anuncio - Rewarded interstitial
-function mostrarAnuncio(){
+function verAnuncio(numero){
+  if(hechos.includes(numero)){ tg.showAlert("Ya viste el anuncio " + numero + " ✅"); return; }
+  const btn = document.getElementById("ad-" + numero);
+  btn.classList.add("actual");
   show_12010449().then(() => {
+    hechos.push(numero);
+    localStorage.setItem("daleplay_hechos", JSON.stringify(hechos));
     darPremio();
-  });
+    btn.classList.remove("actual"); btn.classList.add("hecho");
+    btn.innerHTML = "✓<small>LISTO</small>";
+    actualizar();
+    if(hechos.length===20) tg.showAlert("🎉 ¡COMPLETASTE LOS 20! Tienes 20 peso col listos para retirar este viernes por llave 🔑");
+    else tg.showAlert("✅ ¡Ganaste +1 peso colombiano! Anuncio " + numero + " / 20");
+  }).catch(()=>{ btn.classList.remove("actual"); });
 }
+function mostrarAnuncio(){
+  show_12010449().then(() => { darPremio(); tg.showAlert("✅ ¡Ganaste +1 peso colombiano! 🇨🇴"); });
+}
+function pedirRetiro(){
+  const nequi = document.getElementById("numNequi").value.trim();
+  const monto = parseInt(document.getElementById("montoRetiro").value);
+  if(nequi.length!==10){ tg.showAlert("🔑 Escribe tu llave Nequi de 10 dígitos (tu número de celular)"); return; }
+  if(!monto || monto<20){ tg.showAlert("Mínimo 20 peso col para retirar. Ve más anuncios."); return; }
+  if(monto>monedas){ tg.showAlert("No tienes suficiente. Tienes " + monedas + " peso col"); return; }
+  monedas -= monto;
+  localStorage.setItem("daleplay_monedas", monedas);
+  retiros.push({nequi,monto,estado:"Para el viernes ⏳"});
+  localStorage.setItem("daleplay_retiros", JSON.stringify(retiros));
+  actualizar();
+  tg.showAlert("🔑 ¡Retiro solicitado!\n\n" + monto + " peso col → Llave " + nequi + "\n\n📅 Te pagamos este VIERNES por tu llave de Nequi.");
+}
+function irArriba(){ feed.scrollTo({top:0,behavior:'smooth'}); }
+function irVideos(){ feed.scrollTo({top:window.innerHeight,behavior:'smooth'}); }
+function irRetiro(){ document.getElementById("retiro").scrollIntoView({behavior:'smooth'}); }
 
-// Anuncio automatico al abrir
 setTimeout(mostrarAnuncio, 2000);
 </script>
 </body>

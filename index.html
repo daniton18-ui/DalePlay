@@ -17,12 +17,13 @@ body{background:#000;color:#fff;font-family:Arial;overflow:hidden}
 .info p{font-size:13px;opacity:.8}
 .btn-ad{position:absolute;bottom:25px;right:15px;background:#FF00D9;border:none;color:#fff;padding:14px 18px;border-radius:30px;font-weight:bold}
 #adOverlay{position:fixed;inset:0;background:#000;z-index:200;display:none;flex-direction:column}
-#adFrame{flex:1;width:100%;border:none}
-#adTop{display:flex;justify-content:space-between;padding:10px}
-#txtTiempo{background:#333;padding:8px 14px;border-radius:20px}
+#adFrame{flex:1;width:100%;border:none;background:#fff}
+#adTop{display:flex;justify-content:space-between;padding:10px;align-items:center}
+#txtTiempo{background:#FF00D9;padding:8px 14px;border-radius:20px;font-weight:bold}
 #barras{display:flex;gap:4px;padding:8px}
 .barra{flex:1;height:6px;background:#333;border-radius:3px;overflow:hidden}
-.barra div{height:100%;width:0%;background:#FF00D9}
+.barra div{height:100%;width:0%;background:#FF00D9;transition:width 0.1s linear}
+#btnCerrarAd{display:none;background:#fff;color:#000;border:none;padding:10px 20px;border-radius:20px;font-weight:bold}
 </style>
 </head>
 <body>
@@ -35,31 +36,34 @@ body{background:#000;color:#fff;font-family:Arial;overflow:hidden}
 <div id="feed"></div>
 
 <div id="adOverlay">
-  <div id="adTop"><span>Anuncio</span><span id="txtTiempo">30s</span></div>
+  <div id="adTop"><span>Anuncio - Gana +1 peso col</span><span id="txtTiempo">30s</span></div>
   <div id="barras"></div>
   <iframe id="adFrame"></iframe>
+  <div style="padding:15px;text-align:center">
+    <button id="btnCerrarAd" onclick="cerrarPremio()">RECLAMAR PREMIO 🎁</button>
+    <p style="font-size:12px;opacity:.6;margin-top:8px">Espera a que termine el anuncio para reclamar</p>
+  </div>
 </div>
 
 <script>
-// === CONECTAR CON TELEGRAM ===
 const tg = window.Telegram.WebApp;
 tg.ready();
 tg.expand();
-tg.setHeaderColor("black");
+try{ tg.setHeaderColor("black"); }catch(e){}
 
 const user = tg.initDataUnsafe?.user;
 if(user){
   document.getElementById("nombre").innerText = "Hola, " + user.first_name + " 👋";
 }
 
-// === TUS VIDEOS - TU LOS SUBES, LA GENTE LOS VE ===
+// === TUS VIDEOS ===
 const videos = [
   { titulo: "RatonOcela - Video 1", url: "https://cdn.coverr.co/videos/coverr-a-cat-lying-on-a-couch-1584/1080p.mp4" },
   { titulo: "RatonOcela - Video 2", url: "https://cdn.coverr.co/videos/coverr-a-dog-playing-with-a-ball-1565/1080p.mp4" },
   { titulo: "RatonOcela - Video 3", url: "https://cdn.coverr.co/videos/coverr-girl-dancing-in-the-street-1564/1080p.mp4" }
 ];
 
-// === TUS ANUNCIOS MONETAG ===
+// === TUS ANUNCIOS MONETAG - CAMBIA ESTOS POR TUS LINKS REALES DE MONETAG ===
 const ads = [
   "https://uplcm.com/4/11966150",
   "https://auctionr.org/4/78daf4a997a4fba4301f10f56752d9b3",
@@ -69,16 +73,17 @@ const ads = [
 let monedas = parseInt(localStorage.getItem("daleplay_monedas") || "0");
 let indiceAd = 0;
 let timer = null;
+let anuncioAbierto = false;
 document.getElementById("monedas").innerText = monedas + " peso col";
 
 const feed = document.getElementById("feed");
-videos.forEach((v,i)=>{
+videos.forEach((v)=>{
   const div = document.createElement("div");
   div.className = "video-box";
   div.innerHTML = `
-    <video src="${v.url}" loop muted playsinline></video>
+    <video src="${v.url}" loop muted playsinline preload="auto"></video>
     <div class="info"><h3>${v.titulo}</h3><p>@RatonOcela • DalePlay</p></div>
-    <button class="btn-ad" onclick="mostrarAnuncio()">VER ANUNCIO</button>
+    <button class="btn-ad" onclick="mostrarAnuncio()">VER ANUNCIO +1</button>
   `;
   feed.appendChild(div);
 });
@@ -86,50 +91,67 @@ videos.forEach((v,i)=>{
 const obs = new IntersectionObserver(es=>{
   es.forEach(e=>{
     const vid = e.target.querySelector("video");
-    if(e.isIntersecting) vid.play().catch(()=>{});
+    if(e.isIntersecting && !anuncioAbierto) vid.play().catch(()=>{});
     else vid.pause();
   });
 },{threshold:0.7});
 document.querySelectorAll(".video-box").forEach(b=>obs.observe(b));
 
-// Cuando hace swipe al siguiente video, sale anuncio
+// Swipe = anuncio, pero solo si no hay uno abierto
 let ultimo = 0;
 feed.addEventListener("scroll", ()=>{
   const pos = Math.round(feed.scrollTop / window.innerHeight);
-  if(pos !== ultimo){
+  if(pos !== ultimo && !anuncioAbierto){
     ultimo = pos;
     mostrarAnuncio();
   }
 });
 
+function pausarTodos(){
+  document.querySelectorAll("video").forEach(v=>v.pause());
+}
+
 function mostrarAnuncio(){
-  tg.HapticFeedback.impactOccurred("medium");
+  if(anuncioAbierto) return;
+  anuncioAbierto = true;
+  pausarTodos();
+  try{ tg.HapticFeedback.impactOccurred("medium"); }catch(e){}
   const ov = document.getElementById("adOverlay");
   const barras = document.getElementById("barras");
   barras.innerHTML = "";
   ads.forEach(()=> barras.innerHTML += `<div class="barra"><div></div></div>`);
+  document.getElementById("btnCerrarAd").style.display = "none";
   ov.style.display = "flex";
+  indiceAd = 0;
   cargarAd();
 }
 
 function cargarAd(){
-  if(indiceAd >= ads.length){ cerrarPremio(); return; }
+  if(indiceAd >= ads.length){ mostrarBotonPremio(); return; }
   document.getElementById("adFrame").src = ads[indiceAd];
-  let restante = 30000;
+  let restante = 10000; // 10s por anuncio para que no se aburra la gente, total 30s con 3 anuncios
   clearInterval(timer);
   timer = setInterval(()=>{
     restante -= 100;
-    let p = ((30000-restante)*100/30000);
+    let totalRestante = restante + (ads.length - 1 - indiceAd) * 10000;
+    let progresoTotal = ((30000 - totalRestante) * 100 / 30000);
+    let p = ((10000 - restante) * 100 / 10000);
     const barra = document.querySelectorAll(".barra div")[indiceAd];
     if(barra) barra.style.width = p + "%";
-    document.getElementById("txtTiempo").innerText = Math.ceil(restante/1000)+"s";
+    document.getElementById("txtTiempo").innerText = Math.ceil(totalRestante/1000)+"s";
     if(restante<=0){
       clearInterval(timer);
       indiceAd++;
-      if(indiceAd>=ads.length) cerrarPremio();
+      if(indiceAd>=ads.length) mostrarBotonPremio();
       else cargarAd();
     }
   },100);
+}
+
+function mostrarBotonPremio(){
+  clearInterval(timer);
+  document.getElementById("txtTiempo").innerText = "LISTO ✅";
+  document.getElementById("btnCerrarAd").style.display = "inline-block";
 }
 
 function cerrarPremio(){
@@ -140,11 +162,15 @@ function cerrarPremio(){
   document.getElementById("adOverlay").style.display = "none";
   document.getElementById("adFrame").src = "";
   indiceAd = 0;
-  tg.showAlert("¡Ganaste +1 peso col!");
+  anuncioAbierto = false;
+  try{ tg.showAlert("¡Ganaste +1 peso col! 🎉"); }catch(e){ alert("¡Ganaste +1 peso col!"); }
+  // Reanuda el video actual
+  const actual = document.querySelectorAll(".video-box")[ultimo];
+  if(actual) actual.querySelector("video").play().catch(()=>{});
 }
 
-// Al abrir, pide anuncio
-setTimeout(mostrarAnuncio, 1000);
+// === ANUNCIO AUTOMATICO APENAS SE ABRE LA APP ===
+setTimeout(mostrarAnuncio, 1500);
 </script>
 </body>
 </html>

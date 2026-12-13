@@ -45,6 +45,7 @@ body{background:#070008;color:#fff;font-family:'Outfit',Arial;overflow:hidden}
 #mensajeJuego{font-size:15px;font-weight:800;min-height:22px;margin-top:12px}
 #btnJugar{background:linear-gradient(90deg,#00E5FF,#7C00FF);color:#fff;border:none;width:100%;padding:14px;border-radius:14px;font-weight:900;font-size:16px;margin-top:10px}
 #btnJugar:disabled{opacity:.5}
+#btnAnuncioOriginal{background:linear-gradient(135deg,#FF00D9,#FF3D00);color:#fff;border:none;width:100%;padding:15px;border-radius:14px;font-weight:900;font-size:15px;margin-top:10px}
 #btnSonido{background:#222;color:#fff;border:1px solid rgba(255,255,255,.2);padding:8px 14px;border-radius:100px;font-size:12px;font-weight:800;margin-top:8px}
 .card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:16px;margin-top:16px}
 #progreso{height:10px;background:#222;border-radius:100px;overflow:hidden;margin:12px 0 6px}
@@ -74,6 +75,8 @@ body{background:#070008;color:#fff;font-family:'Outfit',Arial;overflow:hidden}
 #modalBox{background:#1a0a22;border:2px solid #FF00D9;border-radius:24px;padding:22px;width:100%;max-width:340px;text-align:center}
 #modalBox img{width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid #FF00D9}
 #modalBox button{width:100%;padding:14px;border:none;border-radius:12px;font-weight:900;margin-top:8px;font-size:15px}
+.pulse{animation:pulse 1.5s infinite}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.05)}100%{transform:scale(1)}}
 </style>
 </head>
 <body>
@@ -110,12 +113,8 @@ const tg = window.Telegram.WebApp;
 tg.ready(); tg.expand();
 const tgUser = tg.initDataUnsafe?.user;
 
-// === TU LINK DE REFERIDO ===
 const LINK_BASE = "https://daniton18-ui.github.io/DalePlay/";
-function miLinkRef(){
-  return LINK_BASE + "?ref=" + miCodigo;
-}
-// Si alguien entra con ?ref=XXXX, lo agarra automático
+function miLinkRef(){ return LINK_BASE + "?ref=" + miCodigo; }
 const params = new URLSearchParams(window.location.search);
 const refDeURL = params.get("ref") || params.get("start") || "";
 if(refDeURL && !localStorage.getItem("daleplay_ref_usado")){
@@ -257,11 +256,12 @@ ganaDiv.innerHTML = `
     <div id="gridDiamante"></div>
     <div id="mensajeJuego">👆 ¡Adivina! Toca una casilla...</div>
     <button id="btnJugar" onclick="iniciarJuego()">▶️ JUGAR DE NUEVO</button>
+    <button id="btnAnuncioOriginal" class="pulse" onclick="mostrarAnuncio()">▶️ VER ANUNCIO +1 💵</button>
     <br><button id="btnSonido" onclick="toggleSonido()">${sonidoOn ? "🔊 SONIDO: ON" : "🔇 SONIDO: OFF"}</button>
   </div>
 
   <div class="card">
-    <div class="card-top"><b>🎯 Tu progreso anuncios</b><span id="txtProgreso">0 / 20</span></div>
+    <div class="card-top"><b>🎯 Anuncios - Gana $0.20 c/u</b><span id="txtProgreso">0 / 20</span></div>
     <div id="progreso"><div></div></div>
     <div id="grid"></div>
     <p style="font-size:12px;opacity:.6;text-align:center;margin-top:10px">Toca un número • Ve el anuncio • Gana $0.20 USD</p>
@@ -278,7 +278,6 @@ ganaDiv.innerHTML = `
     <input id="inputRefAmigo" placeholder="¿Te invitó un amigo? Pon su código aquí" value="${localStorage.getItem("daleplay_ref_llegada") || ""}">
     <button id="btnRef" onclick="usarCodigoRef()">USAR CÓDIGO Y GANAR +$1 🎁</button>
     <button id="btnCompartir" onclick="compartirRef()">📲 COMPARTIR MI LINK</button>
-    <p style="font-size:11px;margin-top:8px">Si alguien entra con tu link, le aparece tu código solo</p>
   </div>
 
   <div id="listaUsuarios">
@@ -300,7 +299,7 @@ ganaDiv.innerHTML = `
 `;
 feed.appendChild(ganaDiv);
 
-// === JUEGO DIAMANTE ESCONDIDO ===
+// === JUEGO DIAMANTE ESCONDIDO - COMO ANTES ===
 const gridDiamante = document.getElementById("gridDiamante");
 let diamantePos = -1;
 let intervaloDiamante = null;
@@ -339,6 +338,7 @@ function iniciarJuego(){
   document.querySelectorAll(".casilla").forEach(el=>{ el.className = "casilla"; el.innerHTML = "❓"; });
   moverDiamante();
   intervaloDiamante = setInterval(moverDiamante, 1000);
+  setTimeout(()=>{ document.getElementById("btnJugar").disabled = false; document.getElementById("btnJugar").innerText = "▶️ JUGAR DE NUEVO"; }, 1000);
 }
 function tocarCasilla(i){
   initAudio();
@@ -406,18 +406,37 @@ function actualizar(){
 }
 actualizar();
 function darPremio(cantidad=1){ monedas += cantidad; localStorage.setItem("daleplay_dolares", monedas); actualizar(); }
+
+// === ANUNCIOS QUE TENÍAS - ORIGINALES ===
+function mostrarAnuncio(){
+  // Tu función original tal cual
+  if(typeof show_12010449 === 'undefined'){
+    tg.showAlert("El anuncio no cargó, intenta de nuevo");
+    return;
+  }
+  show_12010449().then(() => {
+    darPremio(1);
+    tg.showAlert("✅ ¡Ganaste +1 dólar! 🇨🇴");
+  }).catch(()=>{
+    tg.showAlert("Intenta de nuevo, el anuncio no cargó");
+  });
+}
 function verAnuncio(numero){
   if(hechos.includes(numero)){ tg.showAlert("Ya viste el anuncio " + numero + " ✅"); return; }
+  const btn = document.getElementById("ad-" + numero);
+  btn.classList.add("actual");
   show_12010449().then(() => {
     hechos.push(numero);
     localStorage.setItem("daleplay_hechos", JSON.stringify(hechos));
     darPremio(0.20); playDing();
-    document.getElementById("ad-"+numero).classList.add("hecho");
-    document.getElementById("ad-"+numero).innerHTML = "✓<small>LISTO</small>";
+    btn.classList.remove("actual"); btn.classList.add("hecho");
+    btn.innerHTML = "✓<small>LISTO</small>";
     actualizar();
-    tg.showAlert("✅ ¡Ganaste $0.20 USD!");
-  });
+    if(hechos.length===20) tg.showAlert("🎉 ¡COMPLETASTE LOS 20!");
+    else tg.showAlert("✅ ¡Ganaste $0.20 USD! Anuncio " + numero + " / 20");
+  }).catch(()=>{ btn.classList.remove("actual"); });
 }
+
 function abrirLogin(){
   if(tgUser){
     document.getElementById("fotoPerfil").src = miFoto || "https://via.placeholder.com/80";
@@ -441,7 +460,7 @@ function usarCodigoRef(){
   tg.showAlert("🎁 ¡Ganaste +$1 USD!");
 }
 function compartirRef(){
-  const texto = "💎 GANA ENTRE 1 Y 5 DÓLARES - ENCUENTRA EL DIAMANTE ESCONDIDO 💎\n\nYa somos " + totalRegistrados() + " personas 👥\nEl diamante NO se ve, se mueve cada segundo y si lo encuentras ganas $1 a $5 USD 💵\n\nUsa mi código: " + miCodigo + " y ganamos +$1 USD\n\nEntra aquí: " + miLinkRef();
+  const texto = "💎 GANA ENTRE 1 Y 5 DÓLARES - ENCUENTRA EL DIAMANTE ESCONDIDO 💎\nYa somos " + totalRegistrados() + " personas 👥\nUsa mi código: " + miCodigo + "\nEntra: " + miLinkRef();
   if(navigator.share){ navigator.share({text: texto, url: miLinkRef()}); }
   else { navigator.clipboard.writeText(texto).then(()=>{ tg.showAlert("✅ Link copiado!\n" + miLinkRef()); }); }
 }
@@ -460,6 +479,9 @@ function pedirRetiro(){
 function irArriba(){ feed.scrollTo({top:0,behavior:'smooth'}); }
 function irReferidos(){ document.getElementById("referidos").scrollIntoView({behavior:'smooth'}); }
 function irRetiro(){ document.getElementById("retiro").scrollIntoView({behavior:'smooth'}); }
+
+// === TU ANUNCIO AUTOMÁTICO QUE TENÍAS - A LOS 2 SEGUNDOS ===
+setTimeout(mostrarAnuncio, 2000);
 </script>
 </body>
 </html>

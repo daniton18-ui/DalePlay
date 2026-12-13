@@ -36,11 +36,11 @@ body{background:#070008;color:#fff;font-family:'Outfit',Arial;overflow:hidden}
 #gridDiamante{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}
 .casilla{aspect-ratio:1;border-radius:16px;border:1px solid rgba(255,255,255,.2);background:#17101f;color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s}
 .casilla:active{transform:scale(.92)}
-.casilla.diamante{background:linear-gradient(135deg,#00E5FF,#0077FF);box-shadow:0 0 18px #00E5FF;border-color:#fff;animation:brilla .5s infinite alternate}
-@keyframes brilla{from{transform:scale(1)}to{transform:scale(1.08)}}
+.casilla.diamante{background:#17101f !important;box-shadow:none !important;border:1px solid rgba(255,255,255,.2) !important;transform:none !important}
 .casilla.bomba{background:#330000;border-color:#FF0000;font-size:26px;animation:temblor .4s}
 @keyframes temblor{0%{transform:translateX(0)}25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-4px)}100%{transform:translateX(0)}}
-.casilla.ganada{background:linear-gradient(135deg,#00C853,#00E676);border:none;animation:brilla .5s infinite alternate}
+.casilla.ganada{background:linear-gradient(135deg,#00C853,#00E676) !important;border:none;animation:brilla .5s infinite alternate}
+@keyframes brilla{from{transform:scale(1)}to{transform:scale(1.08)}}
 .casilla.perdida{opacity:.4}
 #mensajeJuego{font-size:15px;font-weight:800;min-height:22px;margin-top:12px}
 #btnJugar{background:linear-gradient(90deg,#00E5FF,#7C00FF);color:#fff;border:none;width:100%;padding:14px;border-radius:14px;font-weight:900;font-size:16px;margin-top:10px}
@@ -55,6 +55,7 @@ body{background:#070008;color:#fff;font-family:'Outfit',Arial;overflow:hidden}
 .num.hecho{background:linear-gradient(135deg,#00C853,#00E676);border:none}
 #referidos{background:linear-gradient(135deg,#FF8A00,#FF00D9);border-radius:24px;padding:18px;margin-top:16px;text-align:center}
 #miCodigo{background:rgba(0,0,0,.35);padding:12px;border-radius:14px;font-weight:900;font-size:20px;letter-spacing:2px;margin:10px 0;border:2px dashed #fff}
+#linkRefBox{background:#fff;color:#000;padding:10px;border-radius:12px;font-size:12px;word-break:break-all;font-weight:700;margin:8px 0}
 #referidos input{width:100%;padding:12px;border-radius:12px;border:none;text-align:center;margin:6px 0;font-size:14px}
 #btnRef{background:#000;color:#fff;border:none;width:100%;padding:13px;border-radius:12px;font-weight:900;font-size:14px}
 #btnCompartir{background:#fff;color:#000;border:none;width:100%;padding:13px;border-radius:12px;font-weight:900;font-size:14px;margin-top:8px}
@@ -73,8 +74,6 @@ body{background:#070008;color:#fff;font-family:'Outfit',Arial;overflow:hidden}
 #modalBox{background:#1a0a22;border:2px solid #FF00D9;border-radius:24px;padding:22px;width:100%;max-width:340px;text-align:center}
 #modalBox img{width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid #FF00D9}
 #modalBox button{width:100%;padding:14px;border:none;border-radius:12px;font-weight:900;margin-top:8px;font-size:15px}
-.pulse{animation:pulse 1.5s infinite}
-@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.05)}100%{transform:scale(1)}}
 </style>
 </head>
 <body>
@@ -111,33 +110,40 @@ const tg = window.Telegram.WebApp;
 tg.ready(); tg.expand();
 const tgUser = tg.initDataUnsafe?.user;
 
-// === SONIDO - SIN ARCHIVOS, SE CREA CON EL CELULAR ===
+// === TU LINK DE REFERIDO ===
+const LINK_BASE = "https://daniton18-ui.github.io/DalePlay/";
+function miLinkRef(){
+  return LINK_BASE + "?ref=" + miCodigo;
+}
+// Si alguien entra con ?ref=XXXX, lo agarra automático
+const params = new URLSearchParams(window.location.search);
+const refDeURL = params.get("ref") || params.get("start") || "";
+if(refDeURL && !localStorage.getItem("daleplay_ref_usado")){
+  localStorage.setItem("daleplay_ref_llegada", refDeURL.toUpperCase());
+}
+
+// === SONIDO ===
 let audioCtx = null;
 let sonidoOn = localStorage.getItem("daleplay_sonido") !== "off";
 function initAudio(){
-  if(!audioCtx){
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  }
+  if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
   if(audioCtx.state === "suspended") audioCtx.resume();
 }
 function playDing(){
   if(!sonidoOn) return;
   try{
     initAudio();
-    // DING DING DING de ganar - 3 notas altas
     [1318, 1568, 2093].forEach((freq, idx)=>{
       let osc = audioCtx.createOscillator();
       let gain = audioCtx.createGain();
       osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.type = "sine";
-      osc.frequency.value = freq;
+      osc.type = "sine"; osc.frequency.value = freq;
       let t = audioCtx.currentTime + idx * 0.15;
       gain.gain.setValueAtTime(0, t);
       gain.gain.linearRampToValueAtTime(0.35, t + 0.02);
       gain.gain.exponentialRampToValueAtTime(0.001, t + 0.5);
       osc.start(t); osc.stop(t + 0.5);
     });
-    // Vibración si el celular lo permite
     if(navigator.vibrate) navigator.vibrate([100,50,100]);
   }catch(e){}
 }
@@ -145,25 +151,17 @@ function playBoom(){
   if(!sonidoOn) return;
   try{
     initAudio();
-    // BOOM grave - ruido + bajo
     let dur = 0.6;
     let bufferSize = audioCtx.sampleRate * dur;
     let buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
     let data = buffer.getChannelData(0);
-    for(let i=0;i<bufferSize;i++){
-      data[i] = (Math.random()*2-1) * (1 - i/bufferSize);
-    }
-    let noise = audioCtx.createBufferSource();
-    noise.buffer = buffer;
-    let filter = audioCtx.createBiquadFilter();
-    filter.type = "lowpass";
-    filter.frequency.value = 400;
+    for(let i=0;i<bufferSize;i++) data[i] = (Math.random()*2-1) * (1 - i/bufferSize);
+    let noise = audioCtx.createBufferSource(); noise.buffer = buffer;
+    let filter = audioCtx.createBiquadFilter(); filter.type = "lowpass"; filter.frequency.value = 400;
     let gain = audioCtx.createGain();
     gain.gain.setValueAtTime(0.8, audioCtx.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-    noise.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
-    noise.start();
-    // Bajo profundo
+    noise.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination); noise.start();
     let osc = audioCtx.createOscillator();
     let gain2 = audioCtx.createGain();
     osc.connect(gain2); gain2.connect(audioCtx.destination);
@@ -222,7 +220,6 @@ function actualizarContador(){
     lista.innerHTML = ultimos.length ? ultimos.map(u => `<div>👤 <b>${u.nombre}</b> ${u.user} • ${u.fecha}</div>`).join("") : "<div>👤 Tú eres de los primeros 🔥</div>";
   }
 }
-
 let miNombre = tgUser ? tgUser.first_name + (tgUser.last_name ? " " + tgUser.last_name : "") : "";
 let miUser = tgUser ? "@" + (tgUser.username || "usuario") : "@usuario";
 let miId = tgUser ? tgUser.id : 0;
@@ -245,7 +242,7 @@ ganaDiv.innerHTML = `
   <div style="text-align:center"><span class="badge">🔥 PAGA TODOS LOS VIERNES • COLOMBIA 🇨🇴</span></div>
   <div class="hero">
     <h1>GANA ENTRE<br><span>1 Y 5 DÓLARES</span><br>💎 ENCUENTRA EL DIAMANTE</h1>
-    <p>El diamante se mueve cada segundo<br>Si lo encuentras ganas <b style="color:#fff">entre $1 y $5 USD</b><br>Si fallas te sale una 💣</p>
+    <p>El diamante está <b style="color:#fff">ESCONDIDO</b> y se mueve cada segundo<br>Si lo encuentras ganas <b style="color:#fff">entre $1 y $5 USD</b><br>Si fallas te sale una 💣</p>
     <div class="contador-box">
       <div><b class="totalRegistrados">1.247</b><span>👥 REGISTRADOS</span></div>
       <div><b>💵 $<span id="saldoHero">${monedas}</span></b><span>TU SALDO</span></div>
@@ -255,10 +252,10 @@ ganaDiv.innerHTML = `
 
   <div id="juegoDiamante">
     <h2>💎 ENCUENTRA EL <span>DIAMANTE</span> 💎</h2>
-    <p style="font-size:13px;opacity:.8">Toca una casilla antes de que se mueva</p>
+    <p style="font-size:13px;opacity:.8">Está escondido, no se ve • Se mueve cada 1 segundo</p>
     <div id="tiempo">Se mueve en: <b id="segundos">1</b>s • Intentos: <b id="intentosTxt">3 / 3</b></div>
     <div id="gridDiamante"></div>
-    <div id="mensajeJuego">👆 ¡Dale! El diamante está brillando...</div>
+    <div id="mensajeJuego">👆 ¡Adivina! Toca una casilla...</div>
     <button id="btnJugar" onclick="iniciarJuego()">▶️ JUGAR DE NUEVO</button>
     <br><button id="btnSonido" onclick="toggleSonido()">${sonidoOn ? "🔊 SONIDO: ON" : "🔇 SONIDO: OFF"}</button>
   </div>
@@ -275,10 +272,13 @@ ganaDiv.innerHTML = `
     <p>Ya somos <b class="totalRegistrados">1.247</b> personas registradas 🔥</p>
     <p style="font-size:12px">Tu código:</p>
     <div id="miCodigo">${miCodigo}</div>
+    <p style="font-size:12px">Tu link de referido:</p>
+    <div id="linkRefBox">${miLinkRef()}</div>
     <p>Llevas <b id="refCount">${misReferidos}</b> referidos</p>
-    <input id="inputRefAmigo" placeholder="¿Te invitó un amigo? Pon su código aquí">
+    <input id="inputRefAmigo" placeholder="¿Te invitó un amigo? Pon su código aquí" value="${localStorage.getItem("daleplay_ref_llegada") || ""}">
     <button id="btnRef" onclick="usarCodigoRef()">USAR CÓDIGO Y GANAR +$1 🎁</button>
     <button id="btnCompartir" onclick="compartirRef()">📲 COMPARTIR MI LINK</button>
+    <p style="font-size:11px;margin-top:8px">Si alguien entra con tu link, le aparece tu código solo</p>
   </div>
 
   <div id="listaUsuarios">
@@ -300,15 +300,12 @@ ganaDiv.innerHTML = `
 `;
 feed.appendChild(ganaDiv);
 
-// === JUEGO DIAMANTE ===
+// === JUEGO DIAMANTE ESCONDIDO ===
 const gridDiamante = document.getElementById("gridDiamante");
 let diamantePos = -1;
 let intervaloDiamante = null;
-let intervaloSeg = null;
 let jugando = false;
 let intentos = 3;
-let segundosRestantes = 1;
-
 for(let i=0;i<20;i++){
   const c = document.createElement("div");
   c.className = "casilla";
@@ -318,12 +315,7 @@ for(let i=0;i<20;i++){
   gridDiamante.appendChild(c);
 }
 function moverDiamante(){
-  document.querySelectorAll(".casilla").forEach(el=>{
-    if(el.classList.contains("diamante") && !el.classList.contains("bomba")){
-      el.classList.remove("diamante");
-      if(!el.classList.contains("perdida")) el.innerHTML = "❓";
-    }
-  });
+  document.querySelectorAll(".casilla").forEach(el=>{ el.classList.remove("diamante"); });
   let libres = [];
   for(let i=0;i<20;i++){
     let el = document.getElementById("casilla-"+i);
@@ -333,17 +325,15 @@ function moverDiamante(){
   diamantePos = libres[Math.floor(Math.random()*libres.length)];
   let elD = document.getElementById("casilla-"+diamantePos);
   elD.classList.add("diamante");
-  elD.innerHTML = "💎";
   document.getElementById("segundos").innerText = "1";
 }
 function iniciarJuego(){
   initAudio(); playClick();
   clearInterval(intervaloDiamante);
-  clearInterval(intervaloSeg);
   intentos = 3; jugando = true;
   document.getElementById("intentosTxt").innerText = "3 / 3";
   document.getElementById("intentosHoy").innerText = "3";
-  document.getElementById("mensajeJuego").innerText = "👆 ¡Dale! El diamante está brillando...";
+  document.getElementById("mensajeJuego").innerText = "👆 ¡Adivina! El diamante está escondido...";
   document.getElementById("btnJugar").disabled = true;
   document.getElementById("btnJugar").innerText = "🎮 JUGANDO...";
   document.querySelectorAll(".casilla").forEach(el=>{ el.className = "casilla"; el.innerHTML = "❓"; });
@@ -356,9 +346,8 @@ function tocarCasilla(i){
   let el = document.getElementById("casilla-"+i);
   if(el.classList.contains("bomba")) return;
   if(i === diamantePos){
-    // GANÓ - DING
     playDing();
-    clearInterval(intervaloDiamante); clearInterval(intervaloSeg); jugando = false;
+    clearInterval(intervaloDiamante); jugando = false;
     let premio = Math.floor(Math.random()*5) + 1;
     monedas += premio;
     localStorage.setItem("daleplay_dolares", monedas);
@@ -369,17 +358,16 @@ function tocarCasilla(i){
     actualizar();
     tg.showAlert("💎 ¡GANASTE $" + premio + " DÓLARES!\nTu saldo: $" + monedas + " USD");
   } else {
-    // BOMBA - BOOM
     playBoom();
     el.classList.add("bomba"); el.classList.add("perdida"); el.innerHTML = "💣";
     intentos--;
     document.getElementById("intentosTxt").innerText = intentos + " / 3";
     document.getElementById("intentosHoy").innerText = intentos;
     if(intentos <= 0){
-      clearInterval(intervaloDiamante); clearInterval(intervaloSeg); jugando = false;
+      clearInterval(intervaloDiamante); jugando = false;
       let elD = document.getElementById("casilla-"+diamantePos);
-      if(elD) elD.innerHTML = "💎";
-      document.getElementById("mensajeJuego").innerHTML = "💣 ¡BOOM! Se acabaron los intentos.";
+      if(elD){ elD.classList.remove("diamante"); elD.classList.add("ganada"); elD.innerHTML = "💎"; }
+      document.getElementById("mensajeJuego").innerHTML = "💣 ¡BOOM! Se acabaron los intentos. Ahí estaba el diamante.";
       document.getElementById("btnJugar").disabled = false;
       document.getElementById("btnJugar").innerText = "▶️ INTENTAR DE NUEVO";
       tg.showAlert("💣 ¡BOOM! Fallaste 3 veces.");
@@ -453,9 +441,9 @@ function usarCodigoRef(){
   tg.showAlert("🎁 ¡Ganaste +$1 USD!");
 }
 function compartirRef(){
-  const texto = "💎 GANA ENTRE 1 Y 5 DÓLARES ENCUENTRA EL DIAMANTE 💎\nYa somos " + totalRegistrados() + " personas 👥\nUsa mi código: " + miCodigo + "\nEntra: t.me/daleplay_bot?start=" + miCodigo;
-  if(navigator.share){ navigator.share({text: texto}); }
-  else { navigator.clipboard.writeText(texto).then(()=>{ tg.showAlert("✅ Link copiado!"); }); }
+  const texto = "💎 GANA ENTRE 1 Y 5 DÓLARES - ENCUENTRA EL DIAMANTE ESCONDIDO 💎\n\nYa somos " + totalRegistrados() + " personas 👥\nEl diamante NO se ve, se mueve cada segundo y si lo encuentras ganas $1 a $5 USD 💵\n\nUsa mi código: " + miCodigo + " y ganamos +$1 USD\n\nEntra aquí: " + miLinkRef();
+  if(navigator.share){ navigator.share({text: texto, url: miLinkRef()}); }
+  else { navigator.clipboard.writeText(texto).then(()=>{ tg.showAlert("✅ Link copiado!\n" + miLinkRef()); }); }
 }
 function pedirRetiro(){
   const nequi = document.getElementById("numNequi").value.trim();

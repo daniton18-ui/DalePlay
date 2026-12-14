@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>DalePlay 💎 - Gana $1 a $5 USD</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src='//libtl.com/sdk.js' data-zone='12010449' data-sdk='show_12010449'></script>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
@@ -159,19 +158,28 @@ function iniciarJuego(){
   document.getElementById("btnAnuncioJugar").style.display="none";
   for(let i=0;i<TOTAL;i++){ grid.children[i].className="casilla"; grid.children[i].textContent="❓"; }
   moverDiamante();
-  // SE MUEVE CADA 0.01 SEGUNDOS = 10ms
   intervalo=setInterval(moverDiamante, 10);
 }
+
+// NUEVO ANUNCIO - UPLCM
+const AD_URL = "https://uplcm.com/4/12420789";
 window.jugarConAnuncio = function(){
-  if(typeof show_12010449==="undefined"){ tg.showAlert("El anuncio no cargó, intenta de nuevo"); return; }
-  document.getElementById("btnAnuncioJugar").innerText="⏳ Cargando anuncio...";
-  show_12010449().then(()=>{
+  document.getElementById("btnAnuncioJugar").innerText="⏳ Abriendo anuncio...";
+  // Abre el anuncio en otra pestaña / navegador externo
+  try{
+    if(window.Telegram && Telegram.WebApp){
+      Telegram.WebApp.openLink(AD_URL);
+    } else {
+      window.open(AD_URL, "_blank");
+    }
+  }catch(e){
+    window.open(AD_URL, "_blank");
+  }
+  // Vuelve y deja jugar
+  setTimeout(()=>{
     iniciarJuego();
     document.getElementById("btnAnuncioJugar").innerText="▶️ VER ANUNCIO PARA JUGAR 💎";
-  }).catch(()=>{
-    document.getElementById("btnAnuncioJugar").innerText="▶️ VER ANUNCIO PARA JUGAR 💎";
-    tg.showAlert("Tienes que ver el anuncio completo para jugar");
-  });
+  }, 800);
 };
 function tocarCasilla(i){
   initAudio();

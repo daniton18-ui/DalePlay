@@ -3,30 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SigueMe - Real</title>
+<title>SigueMe</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#f2f2f2}
 .hidden{display:none!important}
 #login,#perfil-config{max-width:420px;margin:0 auto;background:#fff;min-height:100vh;padding:30px 20px}
-.logo{color:#1877F2;font-size:38px;font-weight:900;text-align:center}
+.logo{color:#1877F2;font-size:32px;font-weight:900;text-align:center}
 .logo span{color:#000}
 h1{text-align:center;margin:20px 0;font-size:26px}
-h2{font-size:18px;margin:18px 0 8px}
 .input{background:#eee;border-radius:10px;padding:15px;margin-bottom:12px;display:flex;gap:10px;align-items:center}
 .input input,.input select{border:none;background:none;outline:none;width:100%;font-size:16px}
 .btn-blue{background:#1877F2;color:#fff;border:none;width:100%;padding:16px;border-radius:10px;font-size:18px;font-weight:700;cursor:pointer;margin-top:10px}
 .btn-outline{background:#fff;border:2px solid #1877F2;color:#1877F2;width:100%;padding:14px;border-radius:10px;font-weight:700;cursor:pointer;margin-top:10px}
-.link{color:#1877F2;text-align:right;font-size:14px;margin:10px 0 18px;cursor:pointer}
 .divider{display:flex;align-items:center;gap:10px;color:#888;margin:25px 0}
 .divider:before,.divider:after{content:"";flex:1;height:1px;background:#ddd}
-.socials{display:flex;justify-content:center;gap:22px;text-align:center}
+.socials{display:flex;justify-content:center;gap:20px;text-align:center}
 .social-item{cursor:pointer;border:3px solid transparent;padding:5px;border-radius:15px}
 .social-item.selected{border-color:#1877F2;background:#eef4ff}
-.social-circle{width:70px;height:70px;border-radius:50%;border:2px solid #ddd;display:flex;align-items:center;justify-content:center;background:#fff;margin:0 auto 6px}
-.social-circle svg{width:38px;height:38px}
-.social-item b{font-size:13px;color:#333}
-.note{background:#fff3cd;padding:12px;border-radius:8px;font-size:14px;margin:15px 0}
+.social-circle{width:70px;height:70px;border-radius:50%;border:2px solid #ddd;display:flex;align-items:center;justify-content:center;background:#fff;margin:0 auto 6px;overflow:hidden}
+.social-circle img{width:38px;height:38px}
 #app{max-width:420px;margin:0 auto;background:#fff;min-height:100vh}
 header{display:flex;align-items:center;gap:15px;padding:15px;border-bottom:1px solid #eee}
 .menu-btn{font-size:24px;background:none;border:none;cursor:pointer}
@@ -35,17 +31,14 @@ header{display:flex;align-items:center;gap:15px;padding:15px;border-bottom:1px s
 .task{display:flex;align-items:center;gap:12px;padding:15px 12px;border-bottom:1px solid #eee}
 .task img{width:55px;height:55px;border-radius:50%;object-fit:cover;background:#ddd}
 .task .info{flex:1}
-.task .info b{font-size:15px}
-.task .info p{font-size:13px;color:#777}
-.btn-seguir{background:#2196F3;color:#fff;border:none;padding:10px 22px;border-radius:6px;font-weight:700;cursor:pointer;white-space:nowrap}
+.btn-seguir{background:#2196F3;color:#fff;border:none;padding:10px 22px;border-radius:6px;font-weight:700;cursor:pointer}
 .btn-seguido{background:#4CAF50!important}
-.empty{text-align:center;padding:50px 20px;color:#888}
-.empty b{color:#333;font-size:18px}
+.empty{text-align:center;padding:40px 20px;color:#888}
 #sidebar{position:fixed;top:0;left:0;width:280px;height:100%;background:#1a1a2e;color:#fff;padding:20px;transform:translateX(-100%);transition:.3s;z-index:10}
 #sidebar.open{transform:translateX(0)}
 #sidebar .perfil{display:flex;gap:12px;align-items:center;margin-bottom:10px;cursor:pointer}
 #sidebar .perfil img{width:55px;height:55px;border-radius:50%;object-fit:cover;background:#444}
-#sidebar a{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;padding:13px 10px;border-radius:8px;margin-bottom:4px}
+#sidebar a{display:block;color:#fff;text-decoration:none;padding:13px 10px;border-radius:8px;margin-bottom:4px}
 #sidebar a.active{background:#2196F3}
 #sidebar h4{color:#aaa;font-size:12px;margin:20px 0 8px}
 .close{position:absolute;right:15px;top:15px;background:none;border:none;color:#fff;font-size:20px}
@@ -54,7 +47,6 @@ header{display:flex;align-items:center;gap:15px;padding:15px;border-bottom:1px s
 </head>
 <body>
 
-<!-- 1. INICIO -->
 <div id="login">
   <div class="logo">Sigue<span>Me</span></div>
   <h1>Iniciar sesión</h1>
@@ -65,48 +57,35 @@ header{display:flex;align-items:center;gap:15px;padding:15px;border-bottom:1px s
   <div class="divider">O inicia sesión con:</div>
   <div class="socials">
     <div class="social-item" id="btn-Instagram" onclick="seleccionarRed('Instagram')">
-      <div class="social-circle"><svg fill="#FF0069" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></div>
-      <b>Instagram</b>
+      <div class="social-circle"><img src="https://cdn.simpleicons.org/instagram/FF0069"></div><b>Instagram</b>
     </div>
     <div class="social-item" id="btn-Facebook" onclick="seleccionarRed('Facebook')">
-      <div class="social-circle"><svg fill="#0866FF" viewBox="0 0 24 24"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></div>
-      <b>Facebook</b>
+      <div class="social-circle"><img src="https://cdn.simpleicons.org/facebook/0866FF"></div><b>Facebook</b>
     </div>
     <div class="social-item" id="btn-TikTok" onclick="seleccionarRed('TikTok')">
-      <div class="social-circle"><svg fill="#000000" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></div>
-      <b>TikTok</b>
+      <div class="social-circle"><img src="https://cdn.simpleicons.org/tiktok/000000"></div><b>TikTok</b>
     </div>
   </div>
   <p id="msgRed" style="text-align:center;margin-top:15px;color:#1877F2;font-weight:700"></p>
-  <div class="note">Si eliges una red, te redirige a esa aplicación oficial.</div>
 </div>
 
-<!-- 2. CONFIGURAR PERFIL REAL -->
 <div id="perfil-config" class="hidden">
   <div class="logo">Sigue<span>Me</span></div>
   <h1>Configura tu perfil</h1>
-  <p style="text-align:center;color:#666">Esto es lo que van a ver los demás cuando te quieran seguir.</p>
   <img id="previewFoto" class="avatar-preview" src="">
   <div class="input">📷 <input type="file" id="fotoInput" accept="image/*"></div>
-  <p style="font-size:13px;color:#888;text-align:center">Sube tu foto real de TikTok / Instagram / Facebook</p>
-  <h2>Tu nombre en SigueMe</h2>
-  <div class="input"><input id="nombreReal" placeholder="Ej: Juan Perez"></div>
-  <h2>¿Con qué red te registras?</h2>
+  <p style="font-size:13px;color:#888;text-align:center">Sube tu foto real</p>
+  <div class="input"><input id="nombreReal" placeholder="Tu nombre - Ej: Juan Perez"></div>
   <div class="input"><select id="redElegida"><option value="Instagram">Instagram</option><option value="Facebook">Facebook</option><option value="TikTok">TikTok</option></select></div>
-  <h2>Tu usuario de esa red</h2>
-  <div class="input">@ <input id="usuarioRed" placeholder="Ej: juan_perez_oficial"></div>
-  <div class="note">Al darle a Seguir, la gente irá a: <b id="previewLink">instagram.com/tu_usuario</b></div>
+  <div class="input">@ <input id="usuarioRed" placeholder="Tu usuario - Ej: juan_perez"></div>
+  <div style="background:#fff3cd;padding:12px;border-radius:8px;font-size:14px">Vas a salir como: <b id="previewLink">instagram.com/tu_usuario</b></div>
   <button class="btn-blue" onclick="guardarPerfil()">Guardar perfil y entrar</button>
   <button class="btn-outline" onclick="volverLogin()">Atrás</button>
 </div>
 
-<!-- 3. PANEL LATERAL SIN SALDO -->
 <div id="sidebar">
   <button class="close" onclick="toggleMenu()">✕</button>
-  <div class="perfil" onclick="abrirConfig()">
-    <img id="fotoPerfilMenu" src="">
-    <div><b id="nombrePerfil">Mi Perfil</b><br><small>Configuración del perfil - toca para editar</small></div>
-  </div>
+  <div class="perfil" onclick="abrirConfig()"><img id="fotoPerfilMenu" src=""><div><b id="nombrePerfil">Mi Perfil</b><br><small>Toca para editar</small></div></div>
   <a href="#" onclick="filtrar('todas',this)" class="active">Mis tareas</a>
   <a href="#" onclick="filtrar('todas',this)">Todas las tareas</a>
   <h4>REDES SOCIALES</h4>
@@ -118,18 +97,11 @@ header{display:flex;align-items:center;gap:15px;padding:15px;border-bottom:1px s
   <a href="#" onclick="cerrarSesion()">Cerrar sesión</a>
 </div>
 
-<!-- 4. TAREAS REALES -->
 <div id="app" class="hidden">
-  <header><button class="menu-btn" onclick="toggleMenu()">☰</button><b id="titulo">✓ Todas las tareas</b></header>
-  <div class="banner" onclick="abrirConfig()">
-    <img id="fotoBanner" src="">
-    <div><b id="bannerNombre">Configura tu cuenta</b><br><small id="bannerRed">Toca aquí para agregar tu usuario real</small></div>
-  </div>
+  <header><button class="menu-btn" onclick="toggleMenu()">☰</button><b id="titulo">Todas las tareas</b></header>
+  <div class="banner" onclick="abrirConfig()"><img id="fotoBanner" src=""><div><b id="bannerNombre">Configura tu cuenta</b><br><small id="bannerRed">Toca para agregar tu usuario real</small></div></div>
   <div id="lista"></div>
-</div>
-
-<script>
-// SIN USUARIOS FALSOS - Solo lo que la gente real registre
+</div><script>
 let usuariosReales = JSON.parse(localStorage.getItem('sigueme_usuarios') || '[]');
 let miPerfil = JSON.parse(localStorage.getItem('sigueme_mi_perfil') || 'null');
 let filtroActual = 'todas';
@@ -138,12 +110,11 @@ let redSeleccionada = '';
 function fotoPorDefecto(nombre){
   return 'https://ui-avatars.com/api/?name=' + encodeURIComponent(nombre || 'Yo') + '&background=1877F2&color=fff&size=200';
 }
-
-document.getElementById('fotoInput').addEventListener('change', e=>{
+document.getElementById('fotoInput').addEventListener('change', function(e){
   let file = e.target.files[0];
   if(!file) return;
   let reader = new FileReader();
-  reader.onload = ev => { document.getElementById('previewFoto').src = ev.target.result; };
+  reader.onload = function(ev){ document.getElementById('previewFoto').src = ev.target.result; };
   reader.readAsDataURL(file);
 });
 document.getElementById('usuarioRed').addEventListener('input', actualizarPreview);
@@ -156,62 +127,52 @@ function actualizarPreview(){
   document.getElementById('previewLink').innerText = dom[red] + user;
 }
 
+// === ARREGLADO: NO DEJA ENTRAR SIN USUARIO ===
 function seleccionarRed(red){
   redSeleccionada = red;
-  document.querySelectorAll('.social-item').forEach(el=>el.classList.remove('selected'));
+  document.querySelectorAll('.social-item').forEach(function(el){ el.classList.remove('selected'); });
   document.getElementById('btn-'+red).classList.add('selected');
   document.getElementById('redElegida').value = red;
-  document.getElementById('msgRed').innerText = "Elegiste " + red + " - Te va a redirigir a la app de " + red;
-  // REDIRECCIÓN REAL con <a>, no window.open bloqueado
-  let links = {Instagram:'https://www.instagram.com/', Facebook:'https://www.facebook.com/', TikTok:'https://www.tiktok.com/'};
-  let a = document.createElement('a');
-  a.href = links[red]; a.target = '_blank'; a.rel = 'noopener';
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(()=> irAConfigurar(), 600);
+  document.getElementById('msgRed').innerText = 'Elegiste ' + red + ' - Ahora escribe tu usuario y contraseña';
+  // NO redirige todavía, primero tiene que escribir usuario
 }
 
 function irAConfigurar(){
+  let user = document.getElementById('user').value.trim();
+  let pass = document.getElementById('pass').value.trim();
   if(miPerfil){ entrar(); return; }
+  if(!user){ alert('Escribe tu usuario para iniciar sesión'); document.getElementById('user').focus(); return; }
+  if(!pass){ alert('Escribe tu contraseña'); document.getElementById('pass').focus(); return; }
+  if(pass.length < 4){ alert('Tu contraseña debe tener mínimo 4 caracteres'); return; }
+  // Si eligió red por los iconos pero no escribió usuario, también lo bloquea
   document.getElementById('login').classList.add('hidden');
   document.getElementById('perfil-config').classList.remove('hidden');
   if(redSeleccionada) document.getElementById('redElegida').value = redSeleccionada;
-  let nombre = document.getElementById('user').value;
-  if(nombre) document.getElementById('nombreReal').value = nombre;
-  if(!document.getElementById('previewFoto').src) document.getElementById('previewFoto').src = fotoPorDefecto(nombre || 'Yo');
+  document.getElementById('nombreReal').value = user;
+  if(!document.getElementById('previewFoto').src) document.getElementById('previewFoto').src = fotoPorDefecto(user);
   actualizarPreview();
 }
-
 function volverLogin(){
   document.getElementById('perfil-config').classList.add('hidden');
   document.getElementById('login').classList.remove('hidden');
 }
-
 function guardarPerfil(){
-  let nombre = document.getElementById('nombreReal').value.trim() || document.getElementById('user').value.trim();
+  let nombre = document.getElementById('nombreReal').value.trim();
   let red = document.getElementById('redElegida').value;
   let usuario = document.getElementById('usuarioRed').value.trim().replace('@','').replace(/\s/g,'');
   let foto = document.getElementById('previewFoto').src;
-  if(!nombre){ alert('Escribe tu nombre'); return; }
+  if(!nombre){ alert('Escribe tu nombre en SigueMe'); return; }
   if(!usuario){ alert('Escribe tu usuario de ' + red + ' - Ej: juan_perez'); return; }
-  if(!foto || foto.includes('ui-avatars') === false && foto === window.location.href){
-    foto = fotoPorDefecto(nombre);
-  }
-  // Si no subió foto, usa su inicial, NO una persona falsa
-  if(document.getElementById('fotoInput').files.length === 0 && miPerfil && miPerfil.foto){
-    foto = miPerfil.foto;
-  } else if(document.getElementById('fotoInput').files.length === 0 && !miPerfil){
-    foto = fotoPorDefecto(nombre);
-  }
-
-  miPerfil = {nombre, red, usuario, foto};
+  if(!red){ alert('Elige tu red'); return; }
+  if(!foto || foto === window.location.href){ foto = fotoPorDefecto(nombre); }
+  miPerfil = {nombre:nombre, red:red, usuario:usuario, foto:foto};
   localStorage.setItem('sigueme_mi_perfil', JSON.stringify(miPerfil));
-  usuariosReales = usuariosReales.filter(u=> !(u.usuario === usuario && u.red === red));
+  usuariosReales = usuariosReales.filter(function(u){ return !(u.usuario === usuario && u.red === red); });
   usuariosReales.push(miPerfil);
   localStorage.setItem('sigueme_usuarios', JSON.stringify(usuariosReales));
-  alert('Listo ' + nombre + '! Ya apareces en tareas de ' + red + ' como @' + usuario);
+  alert('Listo ' + nombre + '! Ya apareces en ' + red + ' como @' + usuario);
   entrar();
 }
-
 function entrar(){
   if(!miPerfil){ irAConfigurar(); return; }
   document.getElementById('login').classList.add('hidden');
@@ -221,88 +182,65 @@ function entrar(){
   document.getElementById('fotoPerfilMenu').src = miPerfil.foto;
   document.getElementById('fotoBanner').src = miPerfil.foto;
   document.getElementById('bannerNombre').innerText = miPerfil.nombre + ' - @' + miPerfil.usuario;
-  document.getElementById('bannerRed').innerText = 'Tu cuenta de ' + miPerfil.red + ' - Toca para editar';
+  document.getElementById('bannerRed').innerText = 'Tu cuenta de ' + miPerfil.red;
   document.getElementById('nombreReal').value = miPerfil.nombre;
   document.getElementById('usuarioRed').value = miPerfil.usuario;
   document.getElementById('redElegida').value = miPerfil.red;
   document.getElementById('previewFoto').src = miPerfil.foto;
   mostrar();
 }
-
 function abrirConfig(){
   document.getElementById('app').classList.add('hidden');
   document.getElementById('sidebar').classList.remove('open');
   document.getElementById('perfil-config').classList.remove('hidden');
   actualizarPreview();
 }
-
 function toggleMenu(){ document.getElementById('sidebar').classList.toggle('open'); }
 function cerrarSesion(){
   document.getElementById('app').classList.add('hidden');
   document.getElementById('sidebar').classList.remove('open');
   document.getElementById('login').classList.remove('hidden');
 }
-
 function filtrar(red, el){
   filtroActual = red;
-  document.querySelectorAll('#sidebar a').forEach(a=>a.classList.remove('active'));
+  document.querySelectorAll('#sidebar a').forEach(function(a){ a.classList.remove('active'); });
   if(el) el.classList.add('active');
-  document.getElementById('titulo').innerText = red === 'todas' ? '✓ Todas las tareas' : '✓ Tareas de ' + red;
+  document.getElementById('titulo').innerText = red === 'todas' ? 'Todas las tareas' : 'Tareas de ' + red;
   toggleMenu();
   mostrar();
 }
-
 function mostrar(){
   let lista = document.getElementById('lista');
   lista.innerHTML = '';
-  let filtrados = usuariosReales.filter(u => filtroActual === 'todas' || u.red === filtroActual);
+  let filtrados = usuariosReales.filter(function(u){ return filtroActual === 'todas' || u.red === filtroActual; });
   if(filtrados.length === 0){
-    lista.innerHTML = `<div class="empty"><b>Todavía no hay tareas de ${filtroActual === 'todas' ? 'ninguna red' : filtroActual}</b><br><br>Sé el primero en registrarte.<br>Configura tu perfil y tu @ y ya vas a salir aquí.<br><br><button class="btn-blue" style="max-width:250px" onclick="abrirConfig()">Configurar mi perfil</button></div>`;
+    lista.innerHTML = '<div class="empty"><b>Todavía no hay tareas de ' + (filtroActual === 'todas' ? 'ninguna red' : filtroActual) + '</b><br><br>Configura tu perfil y sé el primero.<br><br><button class="btn-blue" style="max-width:250px" onclick="abrirConfig()">Configurar mi perfil</button></div>';
     return;
   }
-  filtrados.forEach(u=>{
+  filtrados.forEach(function(u){
     let div = document.createElement('div');
     div.className = 'task';
-    // FOTO REAL que subió la persona, si no, su inicial
     let foto = u.foto || fotoPorDefecto(u.nombre);
-    div.innerHTML = `
-      <img src="${foto}" onerror="this.src='${fotoPorDefecto(u.nombre)}'">
-      <div class="info"><b>Suscribirse al usuario</b><p>${u.red} • ${u.nombre} • @${u.usuario}</p></div>
-      <button class="btn-seguir" onclick="seguir(this,'${u.red}','${u.usuario}')">Seguir</button>`;
+    div.innerHTML = '<img src="' + foto + '"><div class="info"><b>Suscribirse al usuario</b><p>' + u.red + ' - ' + u.nombre + ' - @' + u.usuario + '</p></div><button class="btn-seguir" onclick="seguir(this,\'' + u.red + '\',\'' + u.usuario + '\')">Seguir</button>';
     lista.appendChild(div);
   });
 }
-
-// === BOTÓN SEGUIR ARREGLADO - PRIMERO REDIRIGE, DESPUÉS SE PONE VERDE ===
 function seguir(btn, red, usuario){
   usuario = (usuario || '').trim().replace('@','').replace(/\s/g,'');
-  if(!usuario){ alert('Esta persona no tiene usuario configurado'); return; }
-  let links = {
-    Instagram: 'https://www.instagram.com/' + usuario + '/',
-    Facebook: 'https://www.facebook.com/' + usuario,
-    TikTok: 'https://www.tiktok.com/@' + usuario
-  };
+  if(!usuario){ alert('Sin usuario'); return; }
+  let links = {Instagram:'https://www.instagram.com/' + usuario + '/', Facebook:'https://www.facebook.com/' + usuario, TikTok:'https://www.tiktok.com/@' + usuario};
   let url = links[red];
-
-  // 1. REDIRIGE DE VERDAD con <a> - el celular NO lo bloquea
   let a = document.createElement('a');
-  a.href = url;
-  a.target = '_blank';
-  a.rel = 'noopener';
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-
-  // 2. Solo cuando vuelvas y confirmes, se pone verde
-  setTimeout(()=>{
-    if(confirm('¿Ya seguiste a @' + usuario + ' en ' + red + '? Dale Aceptar y se pondrá en verde.')){
+  a.href = url; a.target = '_blank'; a.rel = 'noopener';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){
+    if(confirm('¿Ya seguiste a @' + usuario + ' en ' + red + '?')){
       btn.innerText = 'Seguido';
       btn.classList.add('btn-seguido');
       btn.disabled = true;
     }
   }, 1200);
 }
-
 if(miPerfil){
   document.getElementById('login').classList.add('hidden');
   entrar();

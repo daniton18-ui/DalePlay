@@ -1,89 +1,176 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SigueMe - Telegram</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SigueMe</title>
 <style>
-*{box-sizing:border-box} body{font-family:Arial,sans-serif;margin:0;padding:0 14px 90px;background:linear-gradient(135deg,#FFE29A 0%,#FFA7C4 35%,#A7C7FF 65%,#B8FFD0 100%);color:#222}
-h1{text-align:center;font-size:38px;margin:5px} h1 span{background:linear-gradient(90deg,#FF2D55,#7A00FF,#00E5FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.card,.user{background:rgba(255,255,255,.88);border:2px solid #fff;border-radius:22px;padding:14px;margin-bottom:12px;box-shadow:0 8px 25px rgba(255,45,85,.2)}
-input{width:100%;padding:12px;margin:5px 0;border-radius:12px;border:1px solid #ffd1e0}
-button{width:100%;padding:12px;border:none;border-radius:20px;background:linear-gradient(90deg,#A855F7,#FF2D55,#FF9A00);color:#fff;font-weight:bold;box-shadow:0 5px 15px rgba(255,45,85,.4);cursor:pointer}
-button.sec{background:#333 !important}
-.stats{display:flex;gap:8px;text-align:center} .stat{flex:1;background:#fff;padding:10px;border-radius:14px} .stat b{font-size:20px;display:block;color:#FF2D55}
-.user{display:flex;gap:10px;align-items:center} .user img{width:55px;height:55px;border-radius:50%;object-fit:cover}
-.user a{color:#0088cc;text-decoration:none;font-size:13px;display:block} .follow{width:auto;padding:9px 16px}
-.noti{background:#fff;padding:11px;border-radius:14px;margin-bottom:8px;border-left:4px solid #FF2D55}
-.tabs{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.95);display:flex;padding:10px 0} .tabs button{background:none;color:#888;box-shadow:none} .tabs button.act{color:#FF2D55}
-.hidden{display:none}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f2f2f2}
+.hidden{display:none!important}
+/* LOGIN */
+#login{max-width:420px;margin:0 auto;background:#fff;min-height:100vh;padding:30px 20px}
+.logo{color:#1877F2;font-size:38px;font-weight:900;text-align:center}
+.logo span{color:#000}
+h1{text-align:center;margin:25px 0;font-size:28px}
+.input{background:#eee;border-radius:10px;padding:15px;margin-bottom:12px;display:flex;gap:10px;align-items:center}
+.input input{border:none;background:none;outline:none;width:100%;font-size:16px}
+.btn-blue{background:#1877F2;color:#fff;border:none;width:100%;padding:16px;border-radius:10px;font-size:18px;font-weight:700;cursor:pointer}
+.link{color:#1877F2;text-align:right;font-size:14px;margin:10px 0 18px;cursor:pointer}
+.divider{display:flex;align-items:center;gap:10px;color:#888;margin:25px 0}
+.divider:before,.divider:after{content:"";flex:1;height:1px;background:#ddd}
+.socials{display:flex;justify-content:center;gap:25px;margin-bottom:25px}
+.socials button{width:70px;height:70px;border-radius:50%;border:2px solid #ddd;font-size:32px;cursor:pointer;background:#fff}
+.btn-gray{background:#eee;border:none;width:100%;padding:15px;border-radius:10px;font-size:16px;color:#555;cursor:pointer}
+/* APP */
+#app{max-width:420px;margin:0 auto;background:#fff;min-height:100vh}
+header{display:flex;align-items:center;gap:15px;padding:15px;border-bottom:1px solid #eee}
+.menu-btn{font-size:24px;background:none;border:none;cursor:pointer}
+header b{font-size:18px}
+.banner{display:flex;gap:10px;align-items:center;margin:12px;border:1px solid #aed6ff;padding:12px;border-radius:8px}
+.banner img{width:45px;height:45px;border-radius:50%}
+.banner small{color:#777}
+.task{display:flex;align-items:center;gap:12px;padding:15px 12px;border-bottom:1px solid #eee}
+.task img{width:55px;height:55px;border-radius:50%;object-fit:cover}
+.task .info{flex:1}
+.task .info b{font-size:15px}
+.task .info p{font-size:13px;color:#777}
+.btn-seguir{background:#2196F3;color:#fff;border:none;padding:10px 22px;border-radius:6px;font-weight:700;cursor:pointer}
+.btn-seguido{background:#4CAF50!important}
+.puntos{color:#999;cursor:pointer}
+/* MENU LATERAL */
+#sidebar{position:fixed;top:0;left:0;width:280px;height:100%;background:#1a1a2e;color:#fff;padding:20px;transform:translateX(-100%);transition:.3s;z-index:10}
+#sidebar.open{transform:translateX(0)}
+#sidebar .perfil{display:flex;gap:12px;align-items:center;margin-bottom:25px}
+#sidebar .perfil img{width:55px;height:55px;border-radius:50%}
+#sidebar a{display:block;color:#fff;text-decoration:none;padding:13px 10px;border-radius:8px;margin-bottom:4px}
+#sidebar a.active{background:#2196F3}
+#sidebar h4{color:#aaa;font-size:12px;margin:20px 0 8px}
+.close{position:absolute;right:15px;top:15px;background:none;border:none;color:#fff;font-size:20px}
 </style>
 </head>
 <body>
-<div style="text-align:center;font-size:26px">😂🔥😍👍🎉✨❤️</div>
-<h1>Sigue<span>Me</span></h1>
-<p style="text-align:center" id="totalReg">👥 0 personas registradas</p>
-<p style="text-align:center" id="bienvenida"></p>
 
-<div id="seccionInicio">
-  <div class="card">
-    <h3>✏️ Mi perfil de Telegram</h3>
-    <input id="tiktok" placeholder="Tu TikTok sin @">
-    <input id="insta" placeholder="Tu Instagram sin @">
-    <button onclick="guardarPerfil()">💾 Guardar y aparecer en la lista</button>
+<!-- ============ INICIO DE SESIÓN ============ -->
+<div id="login">
+  <div class="logo">📍Sigue<span>Me</span></div>
+  <h1>Iniciar sesión</h1>
+  <div class="input">👤 <input id="user" placeholder="Username"></div>
+  <div class="input">🔒 <input id="pass" type="password" placeholder="Password"> 👁️</div>
+  <div class="link">¿Olvidaste tu contraseña?</div>
+  <button class="btn-blue" onclick="entrar('SigueMe')">Iniciar sesión</button>
+  <div class="divider">O inicia sesión con:</div>
+  <div class="socials">
+    <button onclick="elegirRed('Instagram')" title="Instagram">📸</button>
+    <button onclick="elegirRed('Facebook')" title="Facebook">👍</button>
+    <button onclick="elegirRed('TikTok')" title="TikTok">🎵</button>
   </div>
-  <h3>👥 Sugeridos para ti ✨</h3>
+  <button class="btn-gray" onclick="entrar('Invitado')">Sin registro</button>
+  <p id="msgRed" style="text-align:center;margin-top:15px;color:#1877F2;font-weight:700"></p>
+</div>
+
+<!-- ============ PANEL LATERAL ============ -->
+<div id="sidebar">
+  <button class="close" onclick="toggleMenu()">✕</button>
+  <div class="perfil">
+    <img src="https://i.pravatar.cc/100?img=12">
+    <div><b id="nombrePerfil">Mi Perfil</b><br><small>⚙️ Configuración del perfil</small></div>
+  </div>
+  <a href="#" onclick="filtrar('todas',this)" class="active">📋 Mis tareas</a>
+  <a href="#" onclick="filtrar('todas',this)">✅ Todas las tareas</a>
+  <h4>REDES SOCIALES</h4>
+  <a href="#" onclick="filtrar('Instagram',this)">📸 Instagram</a>
+  <a href="#" onclick="filtrar('Facebook',this)">👍 Facebook</a>
+  <a href="#" onclick="filtrar('TikTok',this)">🎵 TikTok</a>
+</div>
+
+<!-- ============ TAREAS ============ -->
+<div id="app" class="hidden">
+  <header>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    <b id="titulo">✓ Todas las tareas</b>
+  </header>
+  <div class="banner">
+    <img src="https://i.pravatar.cc/100?img=12">
+    <div><b>Agregar una cuenta de red social</b><br><small>para completar tareas</small></div>
+  </div>
   <div id="lista"></div>
 </div>
 
-<div id="seccionPanel" class="hidden">
-  <div class="card"><h3>📊 Mi Panel</h3>
-    <div style="display:flex;gap:10px;align-items:center"><img id="miFotoImg" src="" style="width:65px;height:65px;border-radius:50%"><div><b id="miNombreTxt"></b><br><span id="miTikTokTxt"></span><br><span id="miInstaTxt"></span></div></div>
-    <div class="stats" style="margin-top:10px"><div class="stat"><b id="cSeguidores">0</b>Me siguen ❤️</div><div class="stat"><b id="cSeguidos">0</b>Yo sigo ✅</div><div class="stat"><b id="cTotal">0</b>Registrados 👥</div></div>
-  </div>
-  <h3>🔔 Notificaciones</h3><div id="notis"></div>
-</div>
+<script>
+// USUARIOS DE EJEMPLO - cada uno solo sale en su red
+let usuarios = [
+  {nombre:"Maria Lopez", red:"TikTok", foto:"https://i.pravatar.cc/100?img=47"},
+  {nombre:"Carlos Ruiz", red:"TikTok", foto:"https://i.pravatar.cc/100?img=13"},
+  {nombre:"Ana Gomez", red:"Instagram", foto:"https://i.pravatar.cc/100?img=32"},
+  {nombre:"Juan Perez", red:"Facebook", foto:"https://i.pravatar.cc/100?img=11"},
+  {nombre:"Laura Diaz", red:"Instagram", foto:"https://i.pravatar.cc/100?img=44"},
+  {nombre:"Pedro Soto", red:"Facebook", foto:"https://i.pravatar.cc/100?img=15"},
+  {nombre:"Sofia Castro", red:"TikTok", foto:"https://i.pravatar.cc/100?img=45"},
+  {nombre:"Diego Mora", red:"Instagram", foto:"https://i.pravatar.cc/100?img=59"},
+];
+let filtroActual = 'todas';
+let miRed = '';
 
-<div class="tabs">
-  <button id="btnInicio" class="act" onclick="mostrar('inicio')">🏠 Inicio</button>
-  <button id="btnPanel" onclick="mostrar('panel')">👤 Mi Panel</button>
-  <button onclick="mostrar('panel')">🔔 Notis</button>
-</div>
-
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, doc, setDoc, getDocs, collection, updateDoc, arrayUnion, getDoc, addDoc, query, where, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-const firebaseConfig = { apiKey: "AIzaSyCAC4NMx8HMOi3hYCebsLhw7TEzzSAbyUA", authDomain: "sigue-me.firebaseapp.com", projectId: "sigue-me", storageBucket: "sigue-me.firebasestorage.app", messagingSenderId: "403520932655", appId: "1:403520932655:web:2408e66868d3a38a106fda" };
-const app = initializeApp(firebaseConfig); const db = getFirestore(app);
-let tg = window.Telegram.WebApp; tg.ready(); tg.expand();
-let user = tg.initDataUnsafe?.user || {id:"prueba123", first_name:"Usuario Prueba", username:"prueba", photo_url:"https://i.pravatar.cc/100"};
-let miUid = "tg_"+user.id; let misSeguidos=[]; let miNombre=user.first_name;
-bienvenida.innerText = "Hola "+miNombre+" 👋 ¡Bienvenido a SigueMe!";
-miNombreTxt.innerText = miNombre; miFotoImg.src = user.photo_url || "https://i.pravatar.cc/100";
-
-window.mostrar=(t)=>{ seccionInicio.classList.toggle("hidden",t!=="inicio"); seccionPanel.classList.toggle("hidden",t!=="panel"); btnInicio.classList.toggle("act",t==="inicio"); btnPanel.classList.toggle("act",t==="panel"); };
-window.guardarPerfil=async()=>{
-  await setDoc(doc(db,"usuarios",miUid),{nombre:miNombre,username:user.username||"",tiktok:tiktok.value,insta:insta.value,foto:user.photo_url||"",seguidos:misSeguidos,telegramId:user.id},{merge:true});
-  alert("¡Guardado! Ya apareces 🎉"); cargarTodo();
-};
-window.seguir=async(uid,tiktok,insta)=>{
-  if(misSeguidos.includes(uid)) return;
-  await updateDoc(doc(db,"usuarios",miUid),{seguidos:arrayUnion(uid)});
-  await updateDoc(doc(db,"usuarios",uid),{seguidores:arrayUnion(miUid)}).catch(()=>{});
-  await addDoc(collection(db,"notificaciones"),{para:uid,de:miUid,texto:miNombre+" te empezó a seguir ❤️",fecha:new Date()});
-  if(tiktok) window.open("https://tiktok.com/@"+tiktok,"_blank"); cargarTodo();
-};
-async function cargarTodo(){
-  const snap=await getDocs(collection(db,"usuarios")); cTotal.innerText=snap.size; totalReg.innerText="👥 "+snap.size+" personas registradas";
-  let mi=null; lista.innerHTML=""; snap.forEach(d=>{if(d.id===miUid) mi=d.data();});
-  if(mi){ misSeguidos=mi.seguidos||[]; cSeguidos.innerText=misSeguidos.length; cSeguidores.innerText=(mi.seguidores||[]).length; miTikTokTxt.innerText="🎵 @"+(mi.tiktok||""); miInstaTxt.innerText="📸 @"+(mi.insta||""); tiktok.value=mi.tiktok||""; insta.value=mi.insta||""; }
-  snap.forEach(d=>{ if(d.id===miUid) return; const u=d.data(); const ya=misSeguidos.includes(d.id);
-    lista.innerHTML+=`<div class="user"><img src="${u.foto}"><div style="flex:1"><b>${u.nombre}</b><a href="https://tiktok.com/@${u.tiktok}" target="_blank">🎵 @${u.tiktok||""}</a><a href="https://instagram.com/${u.insta}" target="_blank">📸 @${u.insta||""}</a></div><button class="follow" onclick="seguir('${d.id}','${u.tiktok}','${u.insta}')">${ya?"✅ Siguiendo":"➕ Seguir"}</button></div>`; });
-  if(!lista.innerHTML) lista.innerHTML="<p>Sé la primera persona 😍</p>";
+function elegirRed(red){
+  miRed = red;
+  document.getElementById('msgRed').innerText = "Te registraste con " + red + " - Solo saldrás en tareas de " + red + " ✅";
+  // Aquí redirige a la app oficial
+  let links = {Instagram:'https://www.instagram.com', Facebook:'https://www.facebook.com', TikTok:'https://www.tiktok.com'};
+  window.open(links[red], '_blank');
+  setTimeout(()=> entrar(red), 800);
 }
-cargarTodo();
-const q=query(collection(db,"notificaciones"),where("para","==",miUid),orderBy("fecha","desc"));
-onSnapshot(q,(s)=>{ notis.innerHTML=""; s.forEach(d=>{ notis.innerHTML+=`<div class="noti">${d.data().texto}</div>`; }); if(!notis.innerHTML) notis.innerHTML="<p>Aún no tienes notificaciones</p>"; });
+
+function entrar(nombre){
+  let u = document.getElementById('user').value || nombre;
+  document.getElementById('nombrePerfil').innerText = u;
+  document.getElementById('login').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+  mostrar();
+}
+
+function toggleMenu(){
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+function filtrar(red, el){
+  filtroActual = red;
+  document.querySelectorAll('#sidebar a').forEach(a=>a.classList.remove('active'));
+  if(el) el.classList.add('active');
+  document.getElementById('titulo').innerText = red === 'todas' ? '✓ Todas las tareas' : '✓ Tareas de ' + red;
+  toggleMenu();
+  mostrar();
+}
+
+function mostrar(){
+  let lista = document.getElementById('lista');
+  lista.innerHTML = '';
+  let filtrados = usuarios.filter(u => filtroActual === 'todas' || u.red === filtroActual);
+  if(filtrados.length === 0){
+    lista.innerHTML = '<p style="text-align:center;padding:30px;color:#888">No hay tareas de '+filtroActual+' todavía</p>';
+    return;
+  }
+  let icono = {Instagram:'📸', Facebook:'👍', TikTok:'🎵'};
+  filtrados.forEach(u=>{
+    let div = document.createElement('div');
+    div.className = 'task';
+    div.innerHTML = `
+      <img src="${u.foto}">
+      <div class="info"><b>Suscribirse al usuario</b><p>${icono[u.red]} ${u.red} • ${u.nombre} • Seguir al usuario</p></div>
+      <button class="btn-seguir" onclick="seguir(this,'${u.red}','${u.nombre}')">Seguir</button>
+      <span class="puntos">•••</span>`;
+    lista.appendChild(div);
+  });
+}
+
+function seguir(btn, red, nombre){
+  // Redirige a la app de esa red
+  let links = {Instagram:'https://www.instagram.com/'+nombre, Facebook:'https://www.facebook.com', TikTok:'https://www.tiktok.com/@'+nombre};
+  window.open(links[red], '_blank');
+  btn.innerText = 'Seguido ✅';
+  btn.classList.add('btn-seguido');
+  alert('¡Seguiste a ' + nombre + ' en ' + red + '! ✅');
+}
 </script>
 </body>
 </html>

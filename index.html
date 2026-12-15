@@ -95,12 +95,35 @@ header{display:flex;align-items:center;gap:15px;padding:15px;border-bottom:1px s
 <div id="lista"></div>
 </div>
 <script>
-let usuariosReales = JSON.parse(localStorage.getItem('sigueme_usuarios') || '[]');
-let miPerfil = JSON.parse(localStorage.getItem('sigueme_mi_perfil') || 'null');
+let usuariosReales = [];
+try{ usuariosReales = JSON.parse(localStorage.getItem('sigueme_usuarios') || '[]'); }catch(e){ usuariosReales = []; }
+let miPerfil = null;
+try{ miPerfil = JSON.parse(localStorage.getItem('sigueme_mi_perfil') || 'null'); }catch(e){ miPerfil = null; }
 let filtroActual = 'todas';
 let redSeleccionada = '';
+let fotoComprimida = '';
 function fotoPorDefecto(n){ return 'https://ui-avatars.com/api/?name=' + encodeURIComponent(n || 'Yo') + '&background=1877F2&color=fff&size=200'; }
-document.getElementById('fotoInput').addEventListener('change', function(e){ let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(ev){ document.getElementById('previewFoto').src=ev.target.result; }; r.readAsDataURL(f); });
+// === ARREGLO FOTO PESADA: COMPRIME A 200px ===
+document.getElementById('fotoInput').addEventListener('change', function(e){
+  let file = e.target.files[0];
+  if(!file) return;
+  let reader = new FileReader();
+  reader.onload = function(ev){
+    let img = new Image();
+    img.onload = function(){
+      let canvas = document.createElement('canvas');
+      let max = 200;
+      let w = img.width, h = img.height;
+      if(w > h){ h = h * max / w; w = max; } else { w = w * max / h; h = max; }
+      canvas.width = Math.round(w); canvas.height = Math.round(h);
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      fotoComprimida = canvas.toDataURL('image/jpeg', 0.7);
+      document.getElementById('previewFoto').src = fotoComprimida;
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+});
 document.getElementById('usuarioRed').addEventListener('input', actualizarPreview);
 document.getElementById('redElegida').addEventListener('change', actualizarPreview);
 function actualizarPreview(){ let red=document.getElementById('redElegida').value; let u=document.getElementById('usuarioRed').value.trim() || 'tu_usuario'; let dom={Instagram:'instagram.com/',Facebook:'facebook.com/',TikTok:'tiktok.com/@'}; document.getElementById('previewLink').innerText=dom[red]+u; }
@@ -109,7 +132,36 @@ function registrarse(){ let user=document.getElementById('user').value.trim(); l
 function iniciarSesionReal(){ let user=document.getElementById('user').value.trim(); let pass=document.getElementById('pass').value.trim(); let gu=localStorage.getItem('sigueme_login_user'); let gp=localStorage.getItem('sigueme_login_pass'); if(!gu || !miPerfil){ alert('No tienes cuenta en SigueMe todavía. Primero dale a Crear cuenta - Registrarse.'); return; } if(user!==gu){ alert('Ese usuario no existe. Tu usuario es: '+gu); return; } if(pass!==gp){ alert('Contraseña incorrecta'); return; } alert('Bienvenido de nuevo, '+user+'!'); entrar(); }
 function irAConfigurar(){ registrarse(); }
 function volverLogin(){ document.getElementById('perfil-config').classList.add('hidden'); document.getElementById('login').classList.remove('hidden'); }
-function guardarPerfil(){ let nombre=document.getElementById('nombreReal').value.trim(); let red=document.getElementById('redElegida').value; let usuario=document.getElementById('usuarioRed').value.trim().replace('@','').replace(/\s/g,''); let foto=document.getElementById('previewFoto').src; if(!nombre){ alert('Escribe tu nombre'); return; } if(!usuario){ alert('Escribe tu usuario de '+red); return; } if(!foto || foto===window.location.href){ foto=fotoPorDefecto(nombre); } miPerfil={nombre:nombre,red:red,usuario:usuario,foto:foto}; localStorage.setItem('sigueme_mi_perfil', JSON.stringify(miPerfil)); usuariosReales=usuariosReales.filter(function(u){ return !(u.usuario===usuario && u.red===red); }); usuariosReales.push(miPerfil); localStorage.setItem('sigueme_usuarios', JSON.stringify(usuariosReales)); alert('Listo '+nombre+'! Ya apareces en '+red+' como @'+usuario); entrar(); }
+function guardarPerfil(){
+  let nombre=document.getElementById('nombreReal').value.trim();
+  let red=document.getElementById('redElegida').value;
+  let usuario=document.getElementById('usuarioRed').value.trim().replace('@','').replace(/\s/g,'');
+  if(!nombre){ alert('Escribe tu nombre'); return; }
+  if(!usuario){ alert('Escribe tu usuario de '+red); return; }
+  let foto = fotoComprimida || document.getElementById('previewFoto').src;
+  if(!foto || foto===window.location.href || foto===''){ foto=fotoPorDefecto(nombre); }
+  miPerfil={nombre:nombre,red:red,usuario:usuario,foto:foto};
+  try{
+    localStorage.setItem('sigueme_mi_perfil', JSON.stringify(miPerfil));
+    usuariosReales=usuariosReales.filter(function(u){ return !(u.usuario===usuario && u.red===red); });
+    usuariosReales.push(miPerfil);
+    localStorage.setItem('sigueme_usuarios', JSON.stringify(usuariosReales));
+  }catch(e){
+    alert('Tu foto era muy pesada, te guardo sin foto para que puedas entrar');
+    miPerfil.foto=fotoPorDefecto(nombre);
+    try{
+      localStorage.setItem('sigueme_mi_perfil', JSON.stringify(miPerfil));
+      usuariosReales=usuariosReales.filter(function(u){ return !(u.usuario===usuario && u.red===red); });
+      usuariosReales.push(miPerfil);
+      localStorage.setItem('sigueme_usuarios', JSON.stringify(usuariosReales));
+    }catch(e2){
+      localStorage.removeItem('sigueme_usuarios');
+      localStorage.setItem('sigueme_mi_perfil', JSON.stringify(miPerfil));
+    }
+  }
+  alert('Listo '+nombre+'! Ya apareces en '+red+' como @'+usuario);
+  entrar();
+}
 function entrar(){ if(!miPerfil){ document.getElementById('login').classList.add('hidden'); document.getElementById('perfil-config').classList.remove('hidden'); return; } document.getElementById('login').classList.add('hidden'); document.getElementById('perfil-config').classList.add('hidden'); document.getElementById('app').classList.remove('hidden'); document.getElementById('nombrePerfil').innerText=miPerfil.nombre+' @'+miPerfil.usuario; document.getElementById('fotoPerfilMenu').src=miPerfil.foto; document.getElementById('fotoBanner').src=miPerfil.foto; document.getElementById('bannerNombre').innerText=miPerfil.nombre+' - @'+miPerfil.usuario; document.getElementById('bannerRed').innerText='Tu cuenta de '+miPerfil.red; document.getElementById('nombreReal').value=miPerfil.nombre; document.getElementById('usuarioRed').value=miPerfil.usuario; document.getElementById('redElegida').value=miPerfil.red; document.getElementById('previewFoto').src=miPerfil.foto; mostrar(); }
 function abrirConfig(){ document.getElementById('app').classList.add('hidden'); document.getElementById('sidebar').classList.remove('open'); document.getElementById('perfil-config').classList.remove('hidden'); actualizarPreview(); }
 function toggleMenu(){ document.getElementById('sidebar').classList.toggle('open'); }

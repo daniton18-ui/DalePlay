@@ -1,245 +1,89 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>DalePlay 💎 - Gana $1 a $5 USD</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SigueMe - Telegram</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
-body{background:#070008;color:#fff;font-family:'Outfit',Arial;overflow:hidden}
-#top{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:linear-gradient(180deg,rgba(0,0,0,.95),transparent)}
-.logo{font-weight:900;font-size:21px;flex-shrink:0}
-.logo span{background:linear-gradient(90deg,#FF00D9,#7C00FF,#00E5FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-#saldoTop{background:linear-gradient(90deg,#FF00D9,#7C00FF);padding:8px 12px;border-radius:100px;font-weight:800;font-size:13px;max-width:45vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-#feed{height:100vh;overflow-y:scroll;scrollbar-width:none}
-#feed::-webkit-scrollbar{display:none}
-#app{height:100vh;overflow-y:auto;padding:68px 16px 110px;background:radial-gradient(600px 300px at 50% -50px,rgba(0,229,255,.3),transparent),#070008}
-.badge{text-align:center;background:linear-gradient(90deg,#FF00D9,#7C00FF);padding:6px 14px;border-radius:100px;font-size:12px;font-weight:800;display:inline-block}
-.hero{text-align:center;margin-top:12px}
-.hero h1{font-size:30px;font-weight:900;line-height:1}
-.hero h1 span{color:#00E5FF}
-.hero p{opacity:.7;font-size:14px;margin-top:8px}
-.stats{background:rgba(255,255,255,.08);border:1px solid rgba(255,0,217,.5);border-radius:18px;padding:12px;margin-top:14px;display:flex;justify-content:space-around;text-align:center}
-.stats b{font-size:20px;display:block;color:#FF00D9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stats span{font-size:11px;opacity:.7}
-.box{background:linear-gradient(135deg,#0A2A35,#1A0A35);border:2px solid #00E5FF;border-radius:26px;padding:16px;margin-top:16px;text-align:center}
-.box h2{font-size:21px;font-weight:900}
-.box h2 span{color:#00E5FF}
-#gridDiamante{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:14px}
-.casilla{aspect-ratio:1;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:#17101f;color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.casilla:active{transform:scale(.92)}
-.casilla.bomba{background:#330000;border-color:#FF0000;animation:temblor .4s}
-@keyframes temblor{0%{transform:translateX(0)}25%{transform:translateX(-3px)}50%{transform:translateX(3px)}75%{transform:translateX(-3px)}100%{transform:translateX(0)}}
-.casilla.ganada{background:linear-gradient(135deg,#00C853,#00E676) !important;border:none}
-#mensaje{font-size:15px;font-weight:800;min-height:22px;margin-top:12px}
-.btn{border:none;width:100%;padding:14px;border-radius:14px;font-weight:900;font-size:15px;margin-top:10px;color:#fff}
-.btn-anuncio{background:linear-gradient(135deg,#FF00D9,#FF3D00)}
-.btn-sonido{background:#222;border:1px solid rgba(255,255,255,.2);padding:8px 14px;border-radius:100px;font-size:12px;font-weight:800;margin-top:8px;color:#fff}
-#pagos{background:linear-gradient(135deg,#2A0A35,#0A0A2A);border:2px solid #FF00D9;border-radius:26px;padding:18px;margin-top:16px;text-align:center;overflow:hidden}
-#pagos h3{font-size:18px;font-weight:900}
-#saldoGrande{font-size:34px;font-weight:900;margin:6px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-#saldoGrande small{font-size:16px;opacity:.6}
-#pagos select,#pagos input{width:100%;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.15);background:#0f0f0f;color:#fff;margin:7px 0;font-size:15px;text-align:center}
-#btnRetirar{background:linear-gradient(90deg,#FF00D9,#7C00FF);color:#fff;border:none;width:100%;padding:15px;border-radius:14px;font-weight:900;font-size:16px}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:200;background:rgba(10,5,15,.95);display:flex;justify-content:space-around;padding:12px 0 18px;border-top:1px solid rgba(255,255,255,.08)}
-.bottom-nav button{background:none;border:none;color:#888;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}
-.bottom-nav button.active{color:#FF00D9}
-.bottom-nav span{font-size:22px}
+*{box-sizing:border-box} body{font-family:Arial,sans-serif;margin:0;padding:0 14px 90px;background:linear-gradient(135deg,#FFE29A 0%,#FFA7C4 35%,#A7C7FF 65%,#B8FFD0 100%);color:#222}
+h1{text-align:center;font-size:38px;margin:5px} h1 span{background:linear-gradient(90deg,#FF2D55,#7A00FF,#00E5FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.card,.user{background:rgba(255,255,255,.88);border:2px solid #fff;border-radius:22px;padding:14px;margin-bottom:12px;box-shadow:0 8px 25px rgba(255,45,85,.2)}
+input{width:100%;padding:12px;margin:5px 0;border-radius:12px;border:1px solid #ffd1e0}
+button{width:100%;padding:12px;border:none;border-radius:20px;background:linear-gradient(90deg,#A855F7,#FF2D55,#FF9A00);color:#fff;font-weight:bold;box-shadow:0 5px 15px rgba(255,45,85,.4);cursor:pointer}
+button.sec{background:#333 !important}
+.stats{display:flex;gap:8px;text-align:center} .stat{flex:1;background:#fff;padding:10px;border-radius:14px} .stat b{font-size:20px;display:block;color:#FF2D55}
+.user{display:flex;gap:10px;align-items:center} .user img{width:55px;height:55px;border-radius:50%;object-fit:cover}
+.user a{color:#0088cc;text-decoration:none;font-size:13px;display:block} .follow{width:auto;padding:9px 16px}
+.noti{background:#fff;padding:11px;border-radius:14px;margin-bottom:8px;border-left:4px solid #FF2D55}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.95);display:flex;padding:10px 0} .tabs button{background:none;color:#888;box-shadow:none} .tabs button.act{color:#FF2D55}
+.hidden{display:none}
 </style>
 </head>
 <body>
+<div style="text-align:center;font-size:26px">😂🔥😍👍🎉✨❤️</div>
+<h1>Sigue<span>Me</span></h1>
+<p style="text-align:center" id="totalReg">👥 0 personas registradas</p>
+<p style="text-align:center" id="bienvenida"></p>
 
-<div id="top">
-  <div class="logo">Dale<span>Play</span> 💎</div>
-  <div id="saldoTop">💵 $<span id="saldoTopNum">0.00</span></div>
-</div>
-
-<div id="feed">
-<div id="app">
-  <div style="text-align:center"><span class="badge">🔥 PAGA POR PAYPAL Y NEQUI • COLOMBIA 🇨🇴</span></div>
-
-  <div class="hero">
-    <h1>GANA ENTRE<br><span>1 Y 5 DÓLARES</span><br>💎 ENCUENTRA EL DIAMANTE</h1>
-    <p>100 cuadros • El diamante está escondido</b><br>Si lo encuentras ganas $1 a $5 USD • Si fallas, perdiste</p>
-    <div class="stats">
-      <div><b>💵 $<span id="saldoHero">0.00</span></b><span>TU SALDO</span></div>
-      <div><b id="intentosTop">3</b><span>🎯 INTENTOS</span></div>
-      <div><b>1/100</b><span>PROBABILIDAD</span></div>
-    </div>
+<div id="seccionInicio">
+  <div class="card">
+    <h3>✏️ Mi perfil de Telegram</h3>
+    <input id="tiktok" placeholder="Tu TikTok sin @">
+    <input id="insta" placeholder="Tu Instagram sin @">
+    <button onclick="guardarPerfil()">💾 Guardar y aparecer en la lista</button>
   </div>
+  <h3>👥 Sugeridos para ti ✨</h3>
+  <div id="lista"></div>
+</div>
 
-  <div class="box">
-    <h2>💎 ENCUENTRA EL <span>DIAMANTE</span> 💎</h2>
-    <p style="font-size:13px;opacity:.8">100 cuadros • 1 diamante real • 99 bombas</p>
-    <div style="font-size:14px;margin:6px 0">Intentos: <b id="intentosTxt">3 / 3</b><b></b></div>
-    <div id="gridDiamante"></div>
-    <div id="mensaje">👆 Ve el anuncio para jugar...</div>
-    <button class="btn btn-anuncio" id="btnAnuncioJugar" onclick="jugarConAnuncio()">▶️ VER ANUNCIO PARA JUGAR 💎</button>
-    <br><button class="btn-sonido" id="btnSonido" onclick="toggleSonido()">🔊 SONIDO: ON</button>
+<div id="seccionPanel" class="hidden">
+  <div class="card"><h3>📊 Mi Panel</h3>
+    <div style="display:flex;gap:10px;align-items:center"><img id="miFotoImg" src="" style="width:65px;height:65px;border-radius:50%"><div><b id="miNombreTxt"></b><br><span id="miTikTokTxt"></span><br><span id="miInstaTxt"></span></div></div>
+    <div class="stats" style="margin-top:10px"><div class="stat"><b id="cSeguidores">0</b>Me siguen ❤️</div><div class="stat"><b id="cSeguidos">0</b>Yo sigo ✅</div><div class="stat"><b id="cTotal">0</b>Registrados 👥</div></div>
   </div>
-
-  <div id="pagos">
-    <h3>💸 RETIROS DE $1 A $5 USD</h3>
-    <div id="saldoGrande">$<span id="saldoRetiro">0.00</span> <small>USD</small></div>
-    <select id="metodoPago">
-      <option value="NEQUI">💜 NEQUI - Por llave 🔑</option>
-      <option value="PAYPAL">💙 PAYPAL - Por correo 📧</option>
-    </select>
-    <input id="datoPago" type="text" placeholder="💜 Tu llave Nequi Ej: 3001234567">
-    <input id="montoRetiro" type="number" placeholder="💰 ¿Cuánto? $1 a $5 USD" min="1" max="5" step="0.01">
-    <button id="btnRetirar" onclick="pedirRetiro()">SOLICITAR RETIRO 💵</button>
-    <div id="historial" style="margin-top:10px;font-size:12px;opacity:.8;text-align:left"></div>
-  </div>
-</div>
+  <h3>🔔 Notificaciones</h3><div id="notis"></div>
 </div>
 
-<div class="bottom-nav">
-  <button class="active"><span>🏠</span>Inicio</button>
-  <button class="active"><span>💎</span>Diamante</button>
-  <button><span>💵</span>Pagos</button>
+<div class="tabs">
+  <button id="btnInicio" class="act" onclick="mostrar('inicio')">🏠 Inicio</button>
+  <button id="btnPanel" onclick="mostrar('panel')">👤 Mi Panel</button>
+  <button onclick="mostrar('panel')">🔔 Notis</button>
 </div>
 
-<script>
-(function(){
-"use strict";
-const tg = window.Telegram.WebApp; tg.ready(); tg.expand();
-document.addEventListener("contextmenu", e => e.preventDefault());
-document.addEventListener("keydown", e => {
-  if(e.key==="F12" || (e.ctrlKey && e.shiftKey && ["I","J","C"].includes(e.key)) || (e.ctrlKey && e.key==="U")) e.preventDefault();
-});
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, doc, setDoc, getDocs, collection, updateDoc, arrayUnion, getDoc, addDoc, query, where, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig = { apiKey: "AIzaSyCAC4NMx8HMOi3hYCebsLhw7TEzzSAbyUA", authDomain: "sigue-me.firebaseapp.com", projectId: "sigue-me", storageBucket: "sigue-me.firebasestorage.app", messagingSenderId: "403520932655", appId: "1:403520932655:web:2408e66868d3a38a106fda" };
+const app = initializeApp(firebaseConfig); const db = getFirestore(app);
+let tg = window.Telegram.WebApp; tg.ready(); tg.expand();
+let user = tg.initDataUnsafe?.user || {id:"prueba123", first_name:"Usuario Prueba", username:"prueba", photo_url:"https://i.pravatar.cc/100"};
+let miUid = "tg_"+user.id; let misSeguidos=[]; let miNombre=user.first_name;
+bienvenida.innerText = "Hola "+miNombre+" 👋 ¡Bienvenido a SigueMe!";
+miNombreTxt.innerText = miNombre; miFotoImg.src = user.photo_url || "https://i.pravatar.cc/100";
 
-let audioCtx=null, sonidoOn = localStorage.getItem("daleplay_sonido")!=="off";
-function initAudio(){ if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state==="suspended") audioCtx.resume(); }
-function playDing(){
-  if(!sonidoOn) return;
-  try{ initAudio(); [1318,1568,2093].forEach((f,i)=>{ let o=audioCtx.createOscillator(), g=audioCtx.createGain(); o.connect(g); g.connect(audioCtx.destination); o.type="sine"; o.frequency.value=f; let t=audioCtx.currentTime+i*0.15; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(0.35,t+0.02); g.gain.exponentialRampToValueAtTime(0.001,t+0.5); o.start(t); o.stop(t+0.5); }); if(navigator.vibrate) navigator.vibrate([100,50,100]); }catch(e){}
-}
-function playBoom(){
-  if(!sonidoOn) return;
-  try{ initAudio(); let dur=0.6, sz=audioCtx.sampleRate*dur, buf=audioCtx.createBuffer(1,sz,audioCtx.sampleRate), d=buf.getChannelData(0); for(let i=0;i<sz;i++) d[i]=(Math.random()*2-1)*(1-i/sz); let n=audioCtx.createBufferSource(); n.buffer=buf; let fl=audioCtx.createBiquadFilter(); fl.type="lowpass"; fl.frequency.value=400; let g=audioCtx.createGain(); g.gain.setValueAtTime(0.8,audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+dur); n.connect(fl); fl.connect(g); g.connect(audioCtx.destination); n.start(); if(navigator.vibrate) navigator.vibrate([300,100,300]); }catch(e){}
-}
-window.toggleSonido = function(){ sonidoOn=!sonidoOn; localStorage.setItem("daleplay_sonido", sonidoOn?"on":"off"); document.getElementById("btnSonido").innerText = sonidoOn?"🔊 SONIDO: ON":"🔇 SONIDO: OFF"; if(sonidoOn) playDing(); };
-
-// ARREGLO SALDO - SIEMPRE 2 DECIMALES
-function redondear(n){ return Math.round(n * 100) / 100; }
-let monedas = redondear(parseFloat(localStorage.getItem("daleplay_dolares")||"0"));
-if(isNaN(monedas)) monedas = 0;
-let retiros = JSON.parse(localStorage.getItem("daleplay_retiros")||"[]");
-function actualizarSaldo(){
-  monedas = redondear(monedas);
-  localStorage.setItem("daleplay_dolares", monedas);
-  let texto = monedas.toFixed(2);
-  document.getElementById("saldoTopNum").innerText = texto;
-  document.getElementById("saldoHero").innerText = texto;
-  document.getElementById("saldoRetiro").innerText = texto;
-}
-actualizarSaldo();
-
-document.getElementById("metodoPago").addEventListener("change", e=>{
-  document.getElementById("datoPago").placeholder = e.target.value==="NEQUI" ? "💜 Tu llave Nequi Ej: 3001234567" : "💙 Tu correo PayPal Ej: tu@correo.com";
-});
-
-const TOTAL = 100;
-let _posSecreta = -1, _semilla = Date.now(), intervalo=null, jugando=false, intentos=3;
-const grid = document.getElementById("gridDiamante");
-for(let i=0;i<TOTAL;i++){
-  const c=document.createElement("div"); c.className="casilla"; c.textContent="❓";
-  c.addEventListener("click", ()=> tocarCasilla(i));
-  grid.appendChild(c);
-}
-function _generar(libres){ _semilla=(_semilla*9301+49297)%233280; return libres[Math.floor((_semilla/233280)*libres.length)]; }
-function moverDiamante(){
-  let libres=[];
-  for(let i=0;i<TOTAL;i++) if(!grid.children[i].classList.contains("bomba")) libres.push(i);
-  if(!libres.length) return;
-  _posSecreta=_generar(libres);
-}
-function iniciarJuego(){
-  clearInterval(intervalo); intentos=3; jugando=true;
-  document.getElementById("intentosTxt").innerText="3 / 3";
-  document.getElementById("intentosTop").innerText="3";
-  document.getElementById("mensaje").innerText="👆 ¡Adivina! El diamante está escondido...";
-  document.getElementById("btnAnuncioJugar").style.display="none";
-  for(let i=0;i<TOTAL;i++){ grid.children[i].className="casilla"; grid.children[i].textContent="❓"; }
-  moverDiamante();
-  intervalo=setInterval(moverDiamante, 10);
-}
-
-// NUEVO ANUNCIO - UPLCM - SIN CONTADOR
-const AD_URL = "https://uplcm.com/4/12420789";
-window.jugarConAnuncio = function(){
-  document.getElementById("btnAnuncioJugar").innerText="⏳ Abriendo anuncio...";
-  try{
-    if(window.Telegram && Telegram.WebApp){
-      Telegram.WebApp.openLink(AD_URL);
-    } else {
-      window.open(AD_URL, "_blank");
-    }
-  }catch(e){
-    window.open(AD_URL, "_blank");
-  }
-  setTimeout(()=>{
-    iniciarJuego();
-    document.getElementById("btnAnuncioJugar").innerText="▶️ VER ANUNCIO PARA JUGAR 💎";
-  }, 800);
+window.mostrar=(t)=>{ seccionInicio.classList.toggle("hidden",t!=="inicio"); seccionPanel.classList.toggle("hidden",t!=="panel"); btnInicio.classList.toggle("act",t==="inicio"); btnPanel.classList.toggle("act",t==="panel"); };
+window.guardarPerfil=async()=>{
+  await setDoc(doc(db,"usuarios",miUid),{nombre:miNombre,username:user.username||"",tiktok:tiktok.value,insta:insta.value,foto:user.photo_url||"",seguidos:misSeguidos,telegramId:user.id},{merge:true});
+  alert("¡Guardado! Ya apareces 🎉"); cargarTodo();
 };
-function tocarCasilla(i){
-  initAudio();
-  if(!jugando){ tg.showAlert("Primero dale a VER ANUNCIO PARA JUGAR 💎"); return; }
-  let el=grid.children[i];
-  if(el.classList.contains("bomba")) return;
-  if(i===_posSecreta){
-    playDing(); clearInterval(intervalo); jugando=false;
-    let premio=Math.floor(Math.random()*5)+1;
-    monedas = redondear(monedas + premio);
-    localStorage.setItem("daleplay_dolares", monedas);
-    el.classList.add("ganada"); el.textContent="💎";
-    document.getElementById("mensaje").innerHTML="🎉 ¡GANASTE! Te ganaste <b style='color:#00E676'>$"+premio.toFixed(2)+" USD</b> 💵";
-    document.getElementById("btnAnuncioJugar").style.display="block";
-    document.getElementById("btnAnuncioJugar").innerText="▶️ VER ANUNCIO PARA JUGAR DE NUEVO 💎";
-    actualizarSaldo();
-    tg.showAlert("💎 ¡GANASTE $"+premio.toFixed(2)+" DÓLARES!\nTu saldo: $"+monedas.toFixed(2)+" USD");
-    _posSecreta=-1;
-  } else {
-    playBoom();
-    el.classList.add("bomba"); el.textContent="💣";
-    intentos--;
-    document.getElementById("intentosTxt").innerText=intentos+" / 3";
-    document.getElementById("intentosTop").innerText=intentos;
-    if(intentos<=0){
-      clearInterval(intervalo); jugando=false;
-      let elD=grid.children[_posSecreta];
-      if(elD){ elD.classList.add("ganada"); elD.textContent="💎"; }
-      document.getElementById("mensaje").innerHTML="💣 PERDISTE. Se acabaron los intentos. Ahí estaba el diamante.";
-      document.getElementById("btnAnuncioJugar").style.display="block";
-      document.getElementById("btnAnuncioJugar").innerText="▶️ VER ANUNCIO PARA INTENTAR DE NUEVO 💎";
-      tg.showAlert("💣 PERDISTE.\nSi quieres jugar de nuevo, ve otro anuncio.");
-      _posSecreta=-1;
-    } else {
-      document.getElementById("mensaje").innerHTML="💣 ¡BOMBA! Te quedan <b>"+intentos+"</b> intentos.";
-    }
-  }
-}
-
-window.pedirRetiro = function(){
-  let metodo=document.getElementById("metodoPago").value;
-  let dato=document.getElementById("datoPago").value.trim();
-  let monto=redondear(parseFloat(document.getElementById("montoRetiro").value));
-  if(!dato){ tg.showAlert(metodo==="NEQUI" ? "Escribe tu llave Nequi" : "Escribe tu correo PayPal"); return; }
-  if(metodo==="NEQUI" && dato.length!==10){ tg.showAlert("🔑 La llave Nequi debe tener 10 dígitos"); return; }
-  if(!monto || monto<1 || monto>5){ tg.showAlert("Solo puedes retirar de $1 a $5 USD"); return; }
-  if(monto>monedas){ tg.showAlert("No tienes suficiente. Tienes $"+monedas.toFixed(2)); return; }
-  monedas = redondear(monedas - monto);
-  localStorage.setItem("daleplay_dolares", monedas);
-  retiros.push({metodo, dato, monto, estado:"Pendiente ⏳"});
-  localStorage.setItem("daleplay_retiros", JSON.stringify(retiros));
-  actualizarSaldo();
-  document.getElementById("historial").innerHTML = "📋 Último retiro: $"+monto.toFixed(2)+" USD → "+metodo+" ("+dato+") • Pendiente ⏳";
-  tg.showAlert("✅ ¡Retiro solicitado!\n\n$"+monto.toFixed(2)+" USD → "+metodo+" ("+dato+")\nTe pagamos este VIERNES.");
+window.seguir=async(uid,tiktok,insta)=>{
+  if(misSeguidos.includes(uid)) return;
+  await updateDoc(doc(db,"usuarios",miUid),{seguidos:arrayUnion(uid)});
+  await updateDoc(doc(db,"usuarios",uid),{seguidores:arrayUnion(miUid)}).catch(()=>{});
+  await addDoc(collection(db,"notificaciones"),{para:uid,de:miUid,texto:miNombre+" te empezó a seguir ❤️",fecha:new Date()});
+  if(tiktok) window.open("https://tiktok.com/@"+tiktok,"_blank"); cargarTodo();
 };
-})();
+async function cargarTodo(){
+  const snap=await getDocs(collection(db,"usuarios")); cTotal.innerText=snap.size; totalReg.innerText="👥 "+snap.size+" personas registradas";
+  let mi=null; lista.innerHTML=""; snap.forEach(d=>{if(d.id===miUid) mi=d.data();});
+  if(mi){ misSeguidos=mi.seguidos||[]; cSeguidos.innerText=misSeguidos.length; cSeguidores.innerText=(mi.seguidores||[]).length; miTikTokTxt.innerText="🎵 @"+(mi.tiktok||""); miInstaTxt.innerText="📸 @"+(mi.insta||""); tiktok.value=mi.tiktok||""; insta.value=mi.insta||""; }
+  snap.forEach(d=>{ if(d.id===miUid) return; const u=d.data(); const ya=misSeguidos.includes(d.id);
+    lista.innerHTML+=`<div class="user"><img src="${u.foto}"><div style="flex:1"><b>${u.nombre}</b><a href="https://tiktok.com/@${u.tiktok}" target="_blank">🎵 @${u.tiktok||""}</a><a href="https://instagram.com/${u.insta}" target="_blank">📸 @${u.insta||""}</a></div><button class="follow" onclick="seguir('${d.id}','${u.tiktok}','${u.insta}')">${ya?"✅ Siguiendo":"➕ Seguir"}</button></div>`; });
+  if(!lista.innerHTML) lista.innerHTML="<p>Sé la primera persona 😍</p>";
+}
+cargarTodo();
+const q=query(collection(db,"notificaciones"),where("para","==",miUid),orderBy("fecha","desc"));
+onSnapshot(q,(s)=>{ notis.innerHTML=""; s.forEach(d=>{ notis.innerHTML+=`<div class="noti">${d.data().texto}</div>`; }); if(!notis.innerHTML) notis.innerHTML="<p>Aún no tienes notificaciones</p>"; });
 </script>
 </body>
 </html>

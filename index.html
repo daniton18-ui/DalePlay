@@ -2,173 +2,237 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SigueMe</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>DalePlay 💎 - Gana $1 a $5 USD</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src='//libtl.com/sdk.js' data-zone='12010449' data-sdk='show_12010449'></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f2f2f2}
-.hidden{display:none!important}
-#login,#perfil-config{max-width:420px;margin:0 auto;background:#fff;min-height:100vh;padding:30px 20px}
-.logo{color:#1877F2;font-size:32px;font-weight:900;text-align:center}
-.logo span{color:#000}
-h1{text-align:center;margin:20px 0;font-size:26px}
-.input{background:#eee;border-radius:10px;padding:15px;margin-bottom:12px;display:flex;gap:10px;align-items:center}
-.input input,.input select{border:none;background:none;outline:none;width:100%;font-size:16px}
-.btn-blue{background:#1877F2;color:#fff;border:none;width:100%;padding:16px;border-radius:10px;font-size:18px;font-weight:700;cursor:pointer;margin-top:10px}
-.btn-outline{background:#fff;border:2px solid #1877F2;color:#1877F2;width:100%;padding:14px;border-radius:10px;font-weight:700;cursor:pointer;margin-top:10px}
-.divider{display:flex;align-items:center;gap:10px;color:#888;margin:20px 0}
-.divider:before,.divider:after{content:"";flex:1;height:1px;background:#ddd}
-.socials{display:flex;justify-content:center;gap:20px;text-align:center}
-.social-item{cursor:pointer;border:3px solid transparent;padding:5px;border-radius:15px}
-.social-item.selected{border-color:#1877F2;background:#eef4ff}
-.social-circle{width:70px;height:70px;border-radius:50%;border:2px solid #ddd;display:flex;align-items:center;justify-content:center;background:#fff;margin:0 auto 6px;overflow:hidden}
-.social-circle img{width:38px;height:38px}
-#app{max-width:420px;margin:0 auto;background:#fff;min-height:100vh}
-header{display:flex;align-items:center;gap:15px;padding:15px;border-bottom:1px solid #eee}
-.menu-btn{font-size:24px;background:none;border:none;cursor:pointer}
-.banner{display:flex;gap:10px;align-items:center;margin:12px;border:1px solid #aed6ff;padding:12px;border-radius:8px;cursor:pointer}
-.banner img{width:45px;height:45px;border-radius:50%;object-fit:cover;background:#ddd}
-.task{display:flex;align-items:center;gap:12px;padding:15px 12px;border-bottom:1px solid #eee}
-.task img{width:55px;height:55px;border-radius:50%;object-fit:cover;background:#ddd}
-.task .info{flex:1}
-.btn-seguir{background:#2196F3;color:#fff;border:none;padding:10px 22px;border-radius:6px;font-weight:700;cursor:pointer}
-.btn-seguido{background:#4CAF50!important}
-.empty{text-align:center;padding:40px 20px;color:#888}
-#sidebar{position:fixed;top:0;left:0;width:280px;height:100%;background:#1a1a2e;color:#fff;padding:20px;transform:translateX(-100%);transition:.3s;z-index:10}
-#sidebar.open{transform:translateX(0)}
-#sidebar .perfil{display:flex;gap:12px;align-items:center;margin-bottom:10px;cursor:pointer}
-#sidebar .perfil img{width:55px;height:55px;border-radius:50%;object-fit:cover;background:#444}
-#sidebar a{display:block;color:#fff;text-decoration:none;padding:13px 10px;border-radius:8px;margin-bottom:4px}
-#sidebar a.active{background:#2196F3}
-#sidebar h4{color:#aaa;font-size:12px;margin:20px 0 8px}
-.close{position:absolute;right:15px;top:15px;background:none;border:none;color:#fff;font-size:20px}
-.avatar-preview{width:90px;height:90px;border-radius:50%;object-fit:cover;display:block;margin:10px auto;background:#eee}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+body{background:#070008;color:#fff;font-family:'Outfit',Arial;overflow:hidden}
+#top{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:linear-gradient(180deg,rgba(0,0,0,.95),transparent)}
+.logo{font-weight:900;font-size:21px}
+.logo span{background:linear-gradient(90deg,#FF00D9,#7C00FF,#00E5FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+#saldoTop{background:linear-gradient(90deg,#FF00D9,#7C00FF);padding:8px 12px;border-radius:100px;font-weight:800;font-size:13px}
+#feed{height:100vh;overflow-y:scroll;scrollbar-width:none}
+#feed::-webkit-scrollbar{display:none}
+#app{height:100vh;overflow-y:auto;padding:68px 16px 110px;background:radial-gradient(600px 300px at 50% -50px,rgba(0,229,255,.3),transparent),#070008}
+.badge{text-align:center;background:linear-gradient(90deg,#FF00D9,#7C00FF);padding:6px 14px;border-radius:100px;font-size:12px;font-weight:800;display:inline-block}
+.hero{text-align:center;margin-top:12px}
+.hero h1{font-size:30px;font-weight:900;line-height:1}
+.hero h1 span{color:#00E5FF}
+.hero p{opacity:.7;font-size:14px;margin-top:8px}
+.stats{background:rgba(255,255,255,.08);border:1px solid rgba(255,0,217,.5);border-radius:18px;padding:12px;margin-top:14px;display:flex;justify-content:space-around;text-align:center}
+.stats b{font-size:20px;display:block;color:#FF00D9}
+.stats span{font-size:11px;opacity:.7}
+.box{background:linear-gradient(135deg,#0A2A35,#1A0A35);border:2px solid #00E5FF;border-radius:26px;padding:16px;margin-top:16px;text-align:center}
+.box h2{font-size:21px;font-weight:900}
+.box h2 span{color:#00E5FF}
+#gridDiamante{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:14px}
+.casilla{aspect-ratio:1;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:#17101f;color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.casilla:active{transform:scale(.92)}
+.casilla.bomba{background:#330000;border-color:#FF0000;animation:temblor .4s}
+@keyframes temblor{0%{transform:translateX(0)}25%{transform:translateX(-3px)}50%{transform:translateX(3px)}75%{transform:translateX(-3px)}100%{transform:translateX(0)}}
+.casilla.ganada{background:linear-gradient(135deg,#00C853,#00E676) !important;border:none}
+#mensaje{font-size:15px;font-weight:800;min-height:22px;margin-top:12px}
+.btn{border:none;width:100%;padding:14px;border-radius:14px;font-weight:900;font-size:15px;margin-top:10px;color:#fff}
+.btn-anuncio{background:linear-gradient(135deg,#FF00D9,#FF3D00)}
+.btn-sonido{background:#222;border:1px solid rgba(255,255,255,.2);padding:8px 14px;border-radius:100px;font-size:12px;font-weight:800;margin-top:8px;color:#fff}
+.btn:disabled{opacity:.5}
+#pagos{background:linear-gradient(135deg,#2A0A35,#0A0A2A);border:2px solid #FF00D9;border-radius:26px;padding:18px;margin-top:16px;text-align:center}
+#pagos h3{font-size:18px;font-weight:900}
+#saldoGrande{font-size:42px;font-weight:900;margin:6px 0}
+#saldoGrande small{font-size:16px;opacity:.6}
+#pagos select,#pagos input{width:100%;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.15);background:#0f0f0f;color:#fff;margin:7px 0;font-size:15px;text-align:center}
+#btnRetirar{background:linear-gradient(90deg,#FF00D9,#7C00FF);color:#fff;border:none;width:100%;padding:15px;border-radius:14px;font-weight:900;font-size:16px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:200;background:rgba(10,5,15,.95);display:flex;justify-content:space-around;padding:12px 0 18px;border-top:1px solid rgba(255,255,255,.08)}
+.bottom-nav button{background:none;border:none;color:#888;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bottom-nav button.active{color:#FF00D9}
+.bottom-nav span{font-size:22px}
 </style>
 </head>
 <body>
-<div id="login">
-<div class="logo">Sigue<span>Me</span></div>
-<h1>SigueMe</h1>
-<div class="input">👤 <input id="user" placeholder="Username"></div>
-<div class="input">🔒 <input id="pass" type="password" placeholder="Password"></div>
-<div style="text-align:right;color:#1877F2;font-size:14px;margin:8px 0">¿Olvidaste tu contraseña?</div>
-<button class="btn-blue" onclick="registrarse()">Crear cuenta - Registrarse</button>
-<p style="text-align:center;margin:14px 0;color:#666">¿Ya tienes cuenta?</p>
-<button class="btn-outline" onclick="iniciarSesionReal()">Iniciar sesión</button>
-<div class="divider">O inicia sesión con:</div>
-<div class="socials">
-<div class="social-item" id="btn-Instagram" onclick="seleccionarRed('Instagram')"><div class="social-circle"><img src="https://cdn.simpleicons.org/instagram/FF0069"></div><b>Instagram</b></div>
-<div class="social-item" id="btn-Facebook" onclick="seleccionarRed('Facebook')"><div class="social-circle"><img src="https://cdn.simpleicons.org/facebook/0866FF"></div><b>Facebook</b></div>
-<div class="social-item" id="btn-TikTok" onclick="seleccionarRed('TikTok')"><div class="social-circle"><img src="https://cdn.simpleicons.org/tiktok/000000"></div><b>TikTok</b></div>
+
+<div id="top">
+  <div class="logo">Dale<span>Play</span> 💎</div>
+  <div id="saldoTop">💵 $<span id="saldoTopNum">0</span></div>
 </div>
-<p id="msgRed" style="text-align:center;margin-top:15px;color:#1877F2;font-weight:700"></p>
+
+<div id="feed">
+<div id="app">
+  <div style="text-align:center"><span class="badge">🔥 PAGA POR PAYPAL Y NEQUI • COLOMBIA 🇨🇴</span></div>
+
+  <div class="hero">
+    <h1>GANA ENTRE<br><span>1 Y 5 DÓLARES</span><br>💎 ENCUENTRA EL DIAMANTE</h1>
+    <p>100 cuadros • El diamante está escondido y se mueve cada segundo<br>Si lo encuentras ganas $1 a $5 USD • Si fallas, perdiste</p>
+    <div class="stats">
+      <div><b>💵 $<span id="saldoHero">0</span></b><span>TU SALDO</span></div>
+      <div><b id="intentosTop">3</b><span>🎯 INTENTOS</span></div>
+      <div><b>1/100</b><span>PROBABILIDAD</span></div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>💎 ENCUENTRA EL <span>DIAMANTE</span> 💎</h2>
+    <p style="font-size:13px;opacity:.8">100 cuadros • 1 diamante real • 99 bombas • Se mueve cada 1 segundo</p>
+    <div style="font-size:14px;margin:6px 0">Intentos: <b id="intentosTxt">3 / 3</b></div>
+    <div id="gridDiamante"></div>
+    <div id="mensaje">👆 Ve el anuncio para jugar...</div>
+    <button class="btn btn-anuncio" id="btnAnuncioJugar" onclick="jugarConAnuncio()">▶️ VER ANUNCIO PARA JUGAR 💎</button>
+    <br><button class="btn-sonido" id="btnSonido" onclick="toggleSonido()">🔊 SONIDO: ON</button>
+  </div>
+
+  <div id="pagos">
+    <h3>💸 RETIROS DE $1 A $5 USD</h3>
+    <div id="saldoGrande">$<span id="saldoRetiro">0</span> <small>USD</small></div>
+    <select id="metodoPago">
+      <option value="NEQUI">💜 NEQUI - Por llave 🔑</option>
+      <option value="PAYPAL">💙 PAYPAL - Por correo 📧</option>
+    </select>
+    <input id="datoPago" type="text" placeholder="💜 Tu llave Nequi Ej: 3001234567">
+    <input id="montoRetiro" type="number" placeholder="💰 ¿Cuánto? $1 a $5 USD" min="1" max="5">
+    <button id="btnRetirar" onclick="pedirRetiro()">SOLICITAR RETIRO 💵</button>
+    <div id="historial" style="margin-top:10px;font-size:12px;opacity:.8;text-align:left"></div>
+  </div>
 </div>
-<div id="perfil-config" class="hidden">
-<div class="logo">Sigue<span>Me</span></div>
-<h1>Configura tu perfil</h1>
-<img id="previewFoto" class="avatar-preview" src="">
-<div class="input">📷 <input type="file" id="fotoInput" accept="image/*"></div>
-<p style="font-size:13px;color:#888;text-align:center">Sube tu foto real</p>
-<div class="input"><input id="nombreReal" placeholder="Tu nombre - Ej: Juan Perez"></div>
-<div class="input"><select id="redElegida"><option value="Instagram">Instagram</option><option value="Facebook">Facebook</option><option value="TikTok">TikTok</option></select></div>
-<div class="input">@ <input id="usuarioRed" placeholder="Tu usuario - Ej: juan_perez"></div>
-<div style="background:#fff3cd;padding:12px;border-radius:8px;font-size:14px">Vas a salir como: <b id="previewLink">instagram.com/tu_usuario</b></div>
-<button class="btn-blue" onclick="guardarPerfil()">Guardar perfil y entrar</button>
-<button class="btn-outline" onclick="volverLogin()">Atrás</button>
 </div>
-<div id="sidebar">
-<button class="close" onclick="toggleMenu()">✕</button>
-<div class="perfil" onclick="abrirConfig()"><img id="fotoPerfilMenu" src=""><div><b id="nombrePerfil">Mi Perfil</b><br><small>Toca para editar</small></div></div>
-<a href="#" onclick="filtrar('todas',this)" class="active">Mis tareas</a>
-<a href="#" onclick="filtrar('todas',this)">Todas las tareas</a>
-<h4>REDES SOCIALES</h4>
-<a href="#" onclick="filtrar('Instagram',this)">Instagram</a>
-<a href="#" onclick="filtrar('Facebook',this)">Facebook</a>
-<a href="#" onclick="filtrar('TikTok',this)">TikTok</a>
-<h4>MI CUENTA</h4>
-<a href="#" onclick="abrirConfig()">Editar mi perfil</a>
-<a href="#" onclick="cerrarSesion()">Cerrar sesión</a>
+
+<div class="bottom-nav">
+  <button class="active"><span>🏠</span>Inicio</button>
+  <button class="active"><span>💎</span>Diamante</button>
+  <button><span>💵</span>Pagos</button>
 </div>
-<div id="app" class="hidden">
-<header><button class="menu-btn" onclick="toggleMenu()">☰</button><b id="titulo">Todas las tareas</b></header>
-<div class="banner" onclick="abrirConfig()"><img id="fotoBanner" src=""><div><b id="bannerNombre">Configura tu cuenta</b><br><small id="bannerRed">Toca para agregar tu usuario real</small></div></div>
-<div id="lista"></div>
-</div>
+
 <script>
-let usuariosReales = [];
-try{ usuariosReales = JSON.parse(localStorage.getItem('sigueme_usuarios') || '[]'); }catch(e){ usuariosReales = []; }
-let miPerfil = null;
-try{ miPerfil = JSON.parse(localStorage.getItem('sigueme_mi_perfil') || 'null'); }catch(e){ miPerfil = null; }
-let filtroActual = 'todas';
-let redSeleccionada = '';
-let fotoComprimida = '';
-function fotoPorDefecto(n){ return 'https://ui-avatars.com/api/?name=' + encodeURIComponent(n || 'Yo') + '&background=1877F2&color=fff&size=200'; }
-// === ARREGLO FOTO PESADA: COMPRIME A 200px ===
-document.getElementById('fotoInput').addEventListener('change', function(e){
-  let file = e.target.files[0];
-  if(!file) return;
-  let reader = new FileReader();
-  reader.onload = function(ev){
-    let img = new Image();
-    img.onload = function(){
-      let canvas = document.createElement('canvas');
-      let max = 200;
-      let w = img.width, h = img.height;
-      if(w > h){ h = h * max / w; w = max; } else { w = w * max / h; h = max; }
-      canvas.width = Math.round(w); canvas.height = Math.round(h);
-      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-      fotoComprimida = canvas.toDataURL('image/jpeg', 0.7);
-      document.getElementById('previewFoto').src = fotoComprimida;
-    };
-    img.src = ev.target.result;
-  };
-  reader.readAsDataURL(file);
+(function(){
+"use strict";
+const tg = window.Telegram.WebApp; tg.ready(); tg.expand();
+document.addEventListener("contextmenu", e => e.preventDefault());
+document.addEventListener("keydown", e => {
+  if(e.key==="F12" || (e.ctrlKey && e.shiftKey && ["I","J","C"].includes(e.key)) || (e.ctrlKey && e.key==="U")) e.preventDefault();
 });
-document.getElementById('usuarioRed').addEventListener('input', actualizarPreview);
-document.getElementById('redElegida').addEventListener('change', actualizarPreview);
-function actualizarPreview(){ let red=document.getElementById('redElegida').value; let u=document.getElementById('usuarioRed').value.trim() || 'tu_usuario'; let dom={Instagram:'instagram.com/',Facebook:'facebook.com/',TikTok:'tiktok.com/@'}; document.getElementById('previewLink').innerText=dom[red]+u; }
-function seleccionarRed(red){ redSeleccionada=red; document.querySelectorAll('.social-item').forEach(function(el){ el.classList.remove('selected'); }); document.getElementById('btn-'+red).classList.add('selected'); document.getElementById('redElegida').value=red; document.getElementById('msgRed').innerText='Elegiste '+red+' - Ahora escribe tu usuario y contraseña y dale a Registrarse'; }
-function registrarse(){ let user=document.getElementById('user').value.trim(); let pass=document.getElementById('pass').value.trim(); if(miPerfil){ alert('Ya tienes cuenta como @'+miPerfil.usuario+'. Dale a Iniciar sesión.'); return; } if(!user){ alert('Para registrarte, escribe un usuario'); document.getElementById('user').focus(); return; } if(!pass){ alert('Para registrarte, escribe una contraseña'); document.getElementById('pass').focus(); return; } if(pass.length<4){ alert('Contraseña mínimo 4 caracteres'); return; } localStorage.setItem('sigueme_login_user', user); localStorage.setItem('sigueme_login_pass', pass); document.getElementById('login').classList.add('hidden'); document.getElementById('perfil-config').classList.remove('hidden'); document.getElementById('nombreReal').value=user; if(redSeleccionada) document.getElementById('redElegida').value=redSeleccionada; if(!document.getElementById('previewFoto').src) document.getElementById('previewFoto').src=fotoPorDefecto(user); actualizarPreview(); }
-function iniciarSesionReal(){ let user=document.getElementById('user').value.trim(); let pass=document.getElementById('pass').value.trim(); let gu=localStorage.getItem('sigueme_login_user'); let gp=localStorage.getItem('sigueme_login_pass'); if(!gu || !miPerfil){ alert('No tienes cuenta en SigueMe todavía. Primero dale a Crear cuenta - Registrarse.'); return; } if(user!==gu){ alert('Ese usuario no existe. Tu usuario es: '+gu); return; } if(pass!==gp){ alert('Contraseña incorrecta'); return; } alert('Bienvenido de nuevo, '+user+'!'); entrar(); }
-function irAConfigurar(){ registrarse(); }
-function volverLogin(){ document.getElementById('perfil-config').classList.add('hidden'); document.getElementById('login').classList.remove('hidden'); }
-function guardarPerfil(){
-  let nombre=document.getElementById('nombreReal').value.trim();
-  let red=document.getElementById('redElegida').value;
-  let usuario=document.getElementById('usuarioRed').value.trim().replace('@','').replace(/\s/g,'');
-  if(!nombre){ alert('Escribe tu nombre'); return; }
-  if(!usuario){ alert('Escribe tu usuario de '+red); return; }
-  let foto = fotoComprimida || document.getElementById('previewFoto').src;
-  if(!foto || foto===window.location.href || foto===''){ foto=fotoPorDefecto(nombre); }
-  miPerfil={nombre:nombre,red:red,usuario:usuario,foto:foto};
-  try{
-    localStorage.setItem('sigueme_mi_perfil', JSON.stringify(miPerfil));
-    usuariosReales=usuariosReales.filter(function(u){ return !(u.usuario===usuario && u.red===red); });
-    usuariosReales.push(miPerfil);
-    localStorage.setItem('sigueme_usuarios', JSON.stringify(usuariosReales));
-  }catch(e){
-    alert('Tu foto era muy pesada, te guardo sin foto para que puedas entrar');
-    miPerfil.foto=fotoPorDefecto(nombre);
-    try{
-      localStorage.setItem('sigueme_mi_perfil', JSON.stringify(miPerfil));
-      usuariosReales=usuariosReales.filter(function(u){ return !(u.usuario===usuario && u.red===red); });
-      usuariosReales.push(miPerfil);
-      localStorage.setItem('sigueme_usuarios', JSON.stringify(usuariosReales));
-    }catch(e2){
-      localStorage.removeItem('sigueme_usuarios');
-      localStorage.setItem('sigueme_mi_perfil', JSON.stringify(miPerfil));
+
+// SONIDO - SOLO DING Y BOOM, SIN BONOS
+let audioCtx=null, sonidoOn = localStorage.getItem("daleplay_sonido")!=="off";
+function initAudio(){ if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state==="suspended") audioCtx.resume(); }
+function playDing(){
+  if(!sonidoOn) return;
+  try{ initAudio(); [1318,1568,2093].forEach((f,i)=>{ let o=audioCtx.createOscillator(), g=audioCtx.createGain(); o.connect(g); g.connect(audioCtx.destination); o.type="sine"; o.frequency.value=f; let t=audioCtx.currentTime+i*0.15; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(0.35,t+0.02); g.gain.exponentialRampToValueAtTime(0.001,t+0.5); o.start(t); o.stop(t+0.5); }); if(navigator.vibrate) navigator.vibrate([100,50,100]); }catch(e){}
+}
+function playBoom(){
+  if(!sonidoOn) return;
+  try{ initAudio(); let dur=0.6, sz=audioCtx.sampleRate*dur, buf=audioCtx.createBuffer(1,sz,audioCtx.sampleRate), d=buf.getChannelData(0); for(let i=0;i<sz;i++) d[i]=(Math.random()*2-1)*(1-i/sz); let n=audioCtx.createBufferSource(); n.buffer=buf; let fl=audioCtx.createBiquadFilter(); fl.type="lowpass"; fl.frequency.value=400; let g=audioCtx.createGain(); g.gain.setValueAtTime(0.8,audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+dur); n.connect(fl); fl.connect(g); g.connect(audioCtx.destination); n.start(); if(navigator.vibrate) navigator.vibrate([300,100,300]); }catch(e){}
+}
+window.toggleSonido = function(){ sonidoOn=!sonidoOn; localStorage.setItem("daleplay_sonido", sonidoOn?"on":"off"); document.getElementById("btnSonido").innerText = sonidoOn?"🔊 SONIDO: ON":"🔇 SONIDO: OFF"; if(sonidoOn) playDing(); };
+
+// SOLO SALDO GANADO EN EL JUEGO, SIN BONOS
+let monedas = parseFloat(localStorage.getItem("daleplay_dolares")||"0");
+let retiros = JSON.parse(localStorage.getItem("daleplay_retiros")||"[]");
+function actualizarSaldo(){
+  document.getElementById("saldoTopNum").innerText = monedas;
+  document.getElementById("saldoHero").innerText = monedas;
+  document.getElementById("saldoRetiro").innerText = monedas;
+}
+actualizarSaldo();
+
+document.getElementById("metodoPago").addEventListener("change", e=>{
+  document.getElementById("datoPago").placeholder = e.target.value==="NEQUI" ? "💜 Tu llave Nequi Ej: 3001234567" : "💙 Tu correo PayPal Ej: tu@correo.com";
+});
+
+// JUEGO REAL - 100 CUADROS - SIN BONOS
+const TOTAL = 100;
+let _posSecreta = -1, _semilla = Date.now(), intervalo=null, jugando=false, intentos=3;
+const grid = document.getElementById("gridDiamante");
+for(let i=0;i<TOTAL;i++){
+  const c=document.createElement("div"); c.className="casilla"; c.textContent="❓";
+  c.addEventListener("click", ()=> tocarCasilla(i));
+  grid.appendChild(c);
+}
+function _generar(libres){ _semilla=(_semilla*9301+49297)%233280; return libres[Math.floor((_semilla/233280)*libres.length)]; }
+function moverDiamante(){
+  let libres=[];
+  for(let i=0;i<TOTAL;i++) if(!grid.children[i].classList.contains("bomba")) libres.push(i);
+  if(!libres.length) return;
+  _posSecreta=_generar(libres);
+}
+function iniciarJuego(){
+  clearInterval(intervalo); intentos=3; jugando=true;
+  document.getElementById("intentosTxt").innerText="3 / 3";
+  document.getElementById("intentosTop").innerText="3";
+  document.getElementById("mensaje").innerText="👆 ¡Adivina! El diamante está escondido...";
+  document.getElementById("btnAnuncioJugar").style.display="none";
+  for(let i=0;i<TOTAL;i++){ grid.children[i].className="casilla"; grid.children[i].textContent="❓"; }
+  moverDiamante();
+  intervalo=setInterval(moverDiamante, 1000);
+}
+window.jugarConAnuncio = function(){
+  // ANUNCIO OBLIGATORIO PARA JUGAR
+  if(typeof show_12010449==="undefined"){ tg.showAlert("El anuncio no cargó, intenta de nuevo"); return; }
+  document.getElementById("btnAnuncioJugar").innerText="⏳ Cargando anuncio...";
+  show_12010449().then(()=>{
+    iniciarJuego();
+    document.getElementById("btnAnuncioJugar").innerText="▶️ VER ANUNCIO PARA JUGAR 💎";
+  }).catch(()=>{
+    document.getElementById("btnAnuncioJugar").innerText="▶️ VER ANUNCIO PARA JUGAR 💎";
+    tg.showAlert("Tienes que ver el anuncio completo para jugar");
+  });
+};
+function tocarCasilla(i){
+  initAudio();
+  if(!jugando){ tg.showAlert("Primero dale a VER ANUNCIO PARA JUGAR 💎"); return; }
+  let el=grid.children[i];
+  if(el.classList.contains("bomba")) return;
+  if(i===_posSecreta){
+    // GANÓ - GANÓ
+    playDing(); clearInterval(intervalo); jugando=false;
+    let premio=Math.floor(Math.random()*5)+1; // 1 a 5 USD, sin bonos
+    monedas+=premio; localStorage.setItem("daleplay_dolares", monedas);
+    el.classList.add("ganada"); el.textContent="💎";
+    document.getElementById("mensaje").innerHTML="🎉 ¡GANASTE! Te ganaste <b style='color:#00E676'>$"+premio+" USD</b> 💵";
+    document.getElementById("btnAnuncioJugar").style.display="block";
+    document.getElementById("btnAnuncioJugar").innerText="▶️ VER ANUNCIO PARA JUGAR DE NUEVO 💎";
+    actualizarSaldo();
+    tg.showAlert("💎 ¡GANASTE $"+premio+" DÓLARES!\nTu saldo: $"+monedas+" USD");
+    _posSecreta=-1;
+  } else {
+    // PERDIÓ - PERDIÓ, SIN INTENTO EXTRA, SIN BONO
+    playBoom();
+    el.classList.add("bomba"); el.textContent="💣";
+    intentos--;
+    document.getElementById("intentosTxt").innerText=intentos+" / 3";
+    document.getElementById("intentosTop").innerText=intentos;
+    if(intentos<=0){
+      clearInterval(intervalo); jugando=false;
+      let elD=grid.children[_posSecreta];
+      if(elD){ elD.classList.add("ganada"); elD.textContent="💎"; }
+      document.getElementById("mensaje").innerHTML="💣 PERDISTE. Se acabaron los intentos. Ahí estaba el diamante.";
+      document.getElementById("btnAnuncioJugar").style.display="block";
+      document.getElementById("btnAnuncioJugar").innerText="▶️ VER ANUNCIO PARA INTENTAR DE NUEVO 💎";
+      tg.showAlert("💣 PERDISTE.\nSi quieres jugar de nuevo, ve otro anuncio.");
+      _posSecreta=-1;
+    } else {
+      document.getElementById("mensaje").innerHTML="💣 ¡BOMBA! Te quedan <b>"+intentos+"</b> intentos.";
     }
   }
-  alert('Listo '+nombre+'! Ya apareces en '+red+' como @'+usuario);
-  entrar();
 }
-function entrar(){ if(!miPerfil){ document.getElementById('login').classList.add('hidden'); document.getElementById('perfil-config').classList.remove('hidden'); return; } document.getElementById('login').classList.add('hidden'); document.getElementById('perfil-config').classList.add('hidden'); document.getElementById('app').classList.remove('hidden'); document.getElementById('nombrePerfil').innerText=miPerfil.nombre+' @'+miPerfil.usuario; document.getElementById('fotoPerfilMenu').src=miPerfil.foto; document.getElementById('fotoBanner').src=miPerfil.foto; document.getElementById('bannerNombre').innerText=miPerfil.nombre+' - @'+miPerfil.usuario; document.getElementById('bannerRed').innerText='Tu cuenta de '+miPerfil.red; document.getElementById('nombreReal').value=miPerfil.nombre; document.getElementById('usuarioRed').value=miPerfil.usuario; document.getElementById('redElegida').value=miPerfil.red; document.getElementById('previewFoto').src=miPerfil.foto; mostrar(); }
-function abrirConfig(){ document.getElementById('app').classList.add('hidden'); document.getElementById('sidebar').classList.remove('open'); document.getElementById('perfil-config').classList.remove('hidden'); actualizarPreview(); }
-function toggleMenu(){ document.getElementById('sidebar').classList.toggle('open'); }
-function cerrarSesion(){ document.getElementById('app').classList.add('hidden'); document.getElementById('sidebar').classList.remove('open'); document.getElementById('login').classList.remove('hidden'); }
-function filtrar(red, el){ filtroActual=red; document.querySelectorAll('#sidebar a').forEach(function(a){ a.classList.remove('active'); }); if(el) el.classList.add('active'); document.getElementById('titulo').innerText= red==='todas' ? 'Todas las tareas' : 'Tareas de '+red; toggleMenu(); mostrar(); }
-function mostrar(){ let lista=document.getElementById('lista'); lista.innerHTML=''; let filtrados=usuariosReales.filter(function(u){ return filtroActual==='todas' || u.red===filtroActual; }); if(filtrados.length===0){ lista.innerHTML='<div class="empty"><b>Todavía no hay tareas de '+(filtroActual==='todas' ? 'ninguna red' : filtroActual)+'</b><br><br>Configura tu perfil y sé el primero.<br><br><button class="btn-blue" style="max-width:250px" onclick="abrirConfig()">Configurar mi perfil</button></div>'; return; } filtrados.forEach(function(u){ let div=document.createElement('div'); div.className='task'; let foto=u.foto || fotoPorDefecto(u.nombre); div.innerHTML='<img src="'+foto+'"><div class="info"><b>Suscribirse al usuario</b><p>'+u.red+' - '+u.nombre+' - @'+u.usuario+'</p></div><button class="btn-seguir" onclick="seguir(this,\''+u.red+'\',\''+u.usuario+'\')">Seguir</button>'; lista.appendChild(div); }); }
-function seguir(btn, red, usuario){ usuario=(usuario||'').trim().replace('@','').replace(/\s/g,''); if(!usuario){ alert('Sin usuario'); return; } let links={Instagram:'https://www.instagram.com/'+usuario+'/',Facebook:'https://www.facebook.com/'+usuario,TikTok:'https://www.tiktok.com/@'+usuario}; let url=links[red]; let a=document.createElement('a'); a.href=url; a.target='_blank'; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ if(confirm('¿Ya seguiste a @'+usuario+' en '+red+'?')){ btn.innerText='Seguido'; btn.classList.add('btn-seguido'); btn.disabled=true; } },1200); }
+
+// RETIRO - SIN BONOS
+window.pedirRetiro = function(){
+  let metodo=document.getElementById("metodoPago").value;
+  let dato=document.getElementById("datoPago").value.trim();
+  let monto=parseFloat(document.getElementById("montoRetiro").value);
+  if(!dato){ tg.showAlert(metodo==="NEQUI" ? "Escribe tu llave Nequi" : "Escribe tu correo PayPal"); return; }
+  if(metodo==="NEQUI" && dato.length!==10){ tg.showAlert("🔑 La llave Nequi debe tener 10 dígitos"); return; }
+  if(!monto || monto<1 || monto>5){ tg.showAlert("Solo puedes retirar de $1 a $5 USD"); return; }
+  if(monto>monedas){ tg.showAlert("No tienes suficiente. Tienes $"+monedas); return; }
+  monedas-=monto; localStorage.setItem("daleplay_dolares", monedas);
+  retiros.push({metodo, dato, monto, estado:"Pendiente ⏳"});
+  localStorage.setItem("daleplay_retiros", JSON.stringify(retiros));
+  actualizarSaldo();
+  document.getElementById("historial").innerHTML = "📋 Último retiro: $"+monto+" USD → "+metodo+" ("+dato+") • Pendiente ⏳";
+  tg.showAlert("✅ ¡Retiro solicitado!\n\n$"+monto+" USD → "+metodo+" ("+dato+")\nTe pagamos este VIERNES.");
+};
+})();
 </script>
 </body>
 </html>
